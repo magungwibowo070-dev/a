@@ -1,0 +1,2460 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Media Pembelajaran: Penjumlahan & Pengurangan - Kelas 2</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800;900&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sky: #4fc3f7;
+  --sky-dark: #0288d1;
+  --green: #66bb6a;
+  --green-dark: #2e7d32;
+  --brown: #8d6e63;
+  --gold: #ffd740;
+  --orange: #ff8f00;
+  --red: #ef5350;
+  --purple: #ab47bc;
+  --cream: #fffde7;
+  --white: #ffffff;
+  --shadow: 0 8px 32px rgba(0,0,0,0.15);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: linear-gradient(160deg, #b3e5fc 0%, #e1f5fe 30%, #c8e6c9 70%, #a5d6a7 100%);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ===== DECORATIVE BG ===== */
+.bg-deco {
+  position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
+}
+.mountain {
+  position: absolute; bottom: 0; width: 100%;
+}
+.cloud-el {
+  position: absolute;
+  background: white;
+  border-radius: 40px;
+  opacity: 0.7;
+  animation: driftCloud linear infinite;
+}
+.cloud-el::before, .cloud-el::after {
+  content:''; position:absolute; background:white; border-radius:50%;
+}
+.c1 { width:100px; height:34px; top:6%; animation-duration:28s; }
+.c1::before { width:50px;height:50px;top:-25px;left:12px; }
+.c1::after { width:35px;height:35px;top:-17px;left:47px; }
+.c2 { width:140px; height:44px; top:12%; animation-duration:36s; animation-delay:-14s; }
+.c2::before { width:65px;height:65px;top:-33px;left:15px; }
+.c2::after { width:48px;height:48px;top:-24px;left:62px; }
+.c3 { width:80px; height:28px; top:4%; animation-duration:22s; animation-delay:-6s; }
+.c3::before { width:40px;height:40px;top:-20px;left:10px; }
+.c3::after { width:28px;height:28px;top:-14px;left:38px; }
+@keyframes driftCloud { from{left:-200px} to{left:110%} }
+
+.float-emoji {
+  position: absolute;
+  font-size: 1.4rem;
+  animation: floatUpDown 4s ease-in-out infinite;
+  opacity: 0.5;
+}
+@keyframes floatUpDown {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+/* ===== MAIN WRAPPER ===== */
+.app {
+  position: relative;
+  z-index: 10;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px 12px 40px;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+/* ===== HEADER ===== */
+.header {
+  text-align: center;
+  margin-bottom: 18px;
+}
+.header-title {
+  font-family: 'Baloo 2', cursive;
+  font-size: clamp(1.6rem, 5vw, 2.8rem);
+  font-weight: 900;
+  background: linear-gradient(135deg, #1565c0, #0288d1, #00897b, #2e7d32);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(2px 2px 0 rgba(0,0,0,0.12));
+  line-height: 1.15;
+}
+.header-sub {
+  font-family: 'Baloo 2', cursive;
+  font-weight: 700;
+  font-size: clamp(0.85rem, 2vw, 1.1rem);
+  color: var(--green-dark);
+  letter-spacing: 1px;
+  margin-top: 2px;
+}
+
+/* ===== NAV TABS ===== */
+.nav-tabs {
+  display: flex;
+  gap: 6px;
+  background: rgba(255,255,255,0.6);
+  border-radius: 50px;
+  padding: 5px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow);
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.nav-tab {
+  padding: 8px 16px;
+  border-radius: 40px;
+  border: none;
+  font-family: 'Baloo 2', cursive;
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.25s;
+  background: transparent;
+  color: #555;
+  white-space: nowrap;
+}
+.nav-tab.active {
+  background: linear-gradient(135deg, #1976d2, #0288d1);
+  color: white;
+  box-shadow: 0 4px 12px rgba(2,136,209,0.4);
+  transform: scale(1.04);
+}
+.nav-tab:hover:not(.active) { background: rgba(255,255,255,0.7); }
+
+/* ===== PAGE ===== */
+.page { display: none; width: 100%; animation: pageIn 0.4s ease; }
+.page.active { display: block; }
+@keyframes pageIn {
+  from { opacity:0; transform: translateY(20px); }
+  to { opacity:1; transform: translateY(0); }
+}
+
+/* ===== CARD ===== */
+.card {
+  background: rgba(255,255,255,0.93);
+  border-radius: 24px;
+  padding: 24px 22px;
+  box-shadow: var(--shadow);
+  border: 2px solid rgba(255,255,255,0.8);
+  margin-bottom: 14px;
+}
+.card-title {
+  font-family: 'Baloo 2', cursive;
+  font-weight: 800;
+  font-size: 1.25rem;
+  color: var(--green-dark);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ===== PAGE 1: MENGENAL BILANGAN ===== */
+.number-showcase {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+.num-bubble {
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Baloo 2', cursive;
+  font-weight: 900;
+  font-size: 1.3rem;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  color: white;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  position: relative;
+  user-select: none;
+}
+.num-bubble:hover { transform: scale(1.15); }
+.num-bubble.active-num {
+  transform: scale(1.25);
+  box-shadow: 0 0 0 4px var(--gold), 0 6px 20px rgba(0,0,0,0.2);
+}
+.num-bubble.bg1 { background: linear-gradient(135deg,#ef5350,#c62828); }
+.num-bubble.bg2 { background: linear-gradient(135deg,#ab47bc,#6a1b9a); }
+.num-bubble.bg3 { background: linear-gradient(135deg,#1976d2,#0d47a1); }
+.num-bubble.bg4 { background: linear-gradient(135deg,#00897b,#004d40); }
+.num-bubble.bg5 { background: linear-gradient(135deg,#f57c00,#e65100); }
+
+.object-display {
+  background: linear-gradient(135deg,#e8f5e9,#f1f8e9);
+  border-radius: 20px;
+  padding: 20px;
+  text-align: center;
+  border: 2px dashed #a5d6a7;
+  min-height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  transition: all 0.4s;
+}
+.obj-emoji {
+  font-size: 1.8rem;
+  display: inline-block;
+  animation: popIn 0.3s ease both;
+}
+@keyframes popIn {
+  from { transform:scale(0) rotate(-20deg); opacity:0; }
+  to { transform:scale(1) rotate(0); opacity:1; }
+}
+.obj-count-label {
+  font-family: 'Baloo 2', cursive;
+  font-weight: 800;
+  font-size: 1.1rem;
+  color: var(--green-dark);
+  margin-top: 10px;
+  width: 100%;
+  text-align: center;
+}
+
+.number-line-wrap {
+  overflow-x: auto;
+  padding: 10px 0;
+}
+.number-line {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  min-width: max-content;
+  padding: 8px 16px;
+}
+.nl-point {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  cursor: pointer;
+}
+.nl-dot {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: white;
+  border: 3px solid #90a4ae;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Baloo 2', cursive;
+  font-weight: 800;
+  font-size: 0.75rem;
+  color: #546e7a;
+  transition: all 0.25s;
+  z-index: 1;
+}
+.nl-point:hover .nl-dot,
+.nl-point.hl .nl-dot {
+  background: var(--orange);
+  border-color: var(--orange);
+  color: white;
+  transform: scale(1.25);
+  box-shadow: 0 0 0 4px rgba(255,143,0,0.25);
+}
+.nl-line {
+  width: 24px; height: 3px;
+  background: linear-gradient(90deg,#90a4ae,#b0bec5);
+  flex-shrink: 0;
+}
+.nl-tick {
+  width: 2px; height: 6px;
+  background: #90a4ae;
+  margin-bottom: 2px;
+}
+
+/* ===== PAGE 2: PENJUMLAHAN ===== */
+.concept-box {
+  background: linear-gradient(135deg, #e3f2fd, #e8eaf6);
+  border-radius: 20px;
+  padding: 20px;
+  margin-bottom: 16px;
+  border: 2px solid rgba(25,118,210,0.2);
+}
+.concept-equation {
+  font-family: 'Baloo 2', cursive;
+  font-weight: 900;
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  text-align: center;
+  color: #1565c0;
+  letter-spacing: 4px;
+  margin: 10px 0;
+}
+.concept-equation .eq-part {
+  display: inline-block;
+  transition: transform 0.3s;
+}
+.concept-equation .eq-plus { color: var(--green-dark); }
+.concept-equation .eq-equals { color: var(--orange); }
+.concept-equation .eq-result { color: var(--red); }
+
+.visual-add {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 0;
+}
+.add-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  max-width: 180px;
+  justify-content: center;
+  padding: 10px;
+  border-radius: 14px;
+}
+.add-group-a { background: rgba(239,83,80,0.12); border: 2px dashed #ef5350; }
+.add-group-b { background: rgba(66,165,245,0.12); border: 2px dashed #42a5f5; }
+.add-group-total { background: rgba(102,187,106,0.15); border: 2px solid #66bb6a; }
+.add-op { font-size: 2.5rem; color: #555; font-weight: 900; flex-shrink: 0; }
+.item-dot {
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem;
+  animation: popIn 0.3s ease both;
+}
+
+.slider-section {
+  margin-top: 12px;
+}
+.slider-label {
+  font-weight: 700;
+  color: #444;
+  font-size: 0.9rem;
+  margin-bottom: 6px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.slider-label span {
+  font-family: 'Baloo 2', cursive;
+  font-size: 1.2rem;
+  font-weight: 900;
+  color: var(--sky-dark);
+}
+input[type=range] {
+  width: 100%;
+  height: 8px;
+  border-radius: 10px;
+  appearance: none;
+  background: linear-gradient(90deg,#4fc3f7,#0288d1);
+  cursor: pointer;
+  margin-bottom: 14px;
+}
+input[type=range]::-webkit-slider-thumb {
+  appearance: none;
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  background: white;
+  border: 3px solid #0288d1;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  cursor: pointer;
+}
+
+.result-announce {
+  font-family: 'Baloo 2', cursive;
+  font-weight: 900;
+  font-size: 1.6rem;
+  text-align: center;
+  color: var(--green-dark);
+  margin-top: 8px;
+  animation: bounceIn 0.4s ease;
+}
+@keyframes bounceIn {
+  0% { transform:scale(0.5); opacity:0; }
+  70% { transform:scale(1.1); }
+  100% { transform:scale(1); opacity:1; }
+}
+
+/* ===== PAGE 3: PENGURANGAN ===== */
+.sub-visual {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0;
+}
+.sub-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+  padding: 12px;
+  border-radius: 14px;
+  background: rgba(255,143,0,0.1);
+  border: 2px dashed var(--orange);
+}
+.sub-item {
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem;
+  transition: all 0.4s;
+}
+.sub-item.removed {
+  opacity: 0.2;
+  transform: scale(0.6);
+  filter: grayscale(1);
+  text-decoration: line-through;
+}
+.sub-result-text {
+  font-family: 'Baloo 2', cursive;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #c62828;
+  text-align: center;
+}
+
+/* ===== PAGE 4: SOAL CERITA ===== */
+.story-card {
+  background: linear-gradient(135deg, #fff8e1, #fff3e0);
+  border-radius: 20px;
+  padding: 22px 20px;
+  border: 2px solid rgba(255,143,0,0.3);
+  margin-bottom: 14px;
+  position: relative;
+  overflow: hidden;
+}
+.story-card::before {
+  content: '📖';
+  position: absolute;
+  right: 12px; top: 10px;
+  font-size: 2.5rem;
+  opacity: 0.1;
+}
+.story-scene {
+  font-size: 2.5rem;
+  text-align: center;
+  margin: 8px 0 12px;
+}
+.story-text {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #333;
+  line-height: 1.7;
+  text-align: center;
+}
+.story-highlight {
+  background: var(--gold);
+  padding: 0 4px;
+  border-radius: 6px;
+  color: #5d4037;
+}
+.story-nav {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 14px;
+}
+.story-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: #ccc;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.story-dot.active { background: var(--orange); transform: scale(1.4); }
+
+.story-solve-box {
+  background: linear-gradient(135deg, #e8f5e9, #f1f8e9);
+  border-radius: 16px;
+  padding: 16px 18px;
+  border: 2px solid rgba(102,187,106,0.4);
+}
+.story-solve-title {
+  font-family: 'Baloo 2', cursive;
+  font-weight: 800;
+  color: var(--green-dark);
+  margin-bottom: 10px;
+  font-size: 1rem;
+}
+.kalimat-math {
+  font-family: 'Baloo 2', cursive;
+  font-size: clamp(1.4rem, 4vw, 2rem);
+  font-weight: 900;
+  text-align: center;
+  color: #1565c0;
+  padding: 10px;
+  background: white;
+  border-radius: 12px;
+  margin: 8px 0;
+  letter-spacing: 2px;
+}
+
+/* ===== PAGE 5: LATIHAN INTERAKTIF ===== */
+.quiz-progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.qprog-bar-bg {
+  flex: 1;
+  height: 10px;
+  background: rgba(0,0,0,0.1);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.qprog-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #66bb6a, #43a047);
+  border-radius: 10px;
+  transition: width 0.5s ease;
+}
+.qprog-label {
+  font-family: 'Baloo 2', cursive;
+  font-weight: 800;
+  font-size: 0.9rem;
+  color: var(--green-dark);
+  white-space: nowrap;
+}
+.qscore-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+.qscore-chip {
+  background: white;
+  border-radius: 20px;
+  padding: 5px 14px;
+  font-family: 'Baloo 2', cursive;
+  font-weight: 800;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.q-box {
+  background: linear-gradient(135deg, #e3f2fd, #f3e5f5);
+  border-radius: 20px;
+  padding: 20px 18px;
+  margin-bottom: 14px;
+  border: 2px solid rgba(25,118,210,0.2);
+  text-align: center;
+  position: relative;
+}
+.q-type-tag {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  margin-bottom: 10px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+.tag-add { background:#e3f2fd; color:#1565c0; }
+.tag-sub { background:#fce4ec; color:#880e4f; }
+.tag-story { background:#fff3e0; color:#e65100; }
+
+.q-text {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #222;
+  line-height: 1.5;
+}
+.q-visual {
+  font-size: 1.5rem;
+  margin: 8px 0;
+}
+
+.ans-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.ans-btn {
+  padding: 14px;
+  border-radius: 16px;
+  border: 3px solid transparent;
+  background: white;
+  font-family: 'Baloo 2', cursive;
+  font-weight: 900;
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  color: #1565c0;
+}
+.ans-btn:hover:not(:disabled) {
+  transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.18);
+  border-color: #1976d2;
+}
+.ans-btn.correct-ans {
+  background: linear-gradient(135deg,#66bb6a,#43a047);
+  color: white;
+  border-color: #2e7d32;
+  animation: correctPop 0.4s ease;
+}
+.ans-btn.wrong-ans {
+  background: linear-gradient(135deg,#ef5350,#c62828);
+  color: white;
+  border-color: #b71c1c;
+  animation: shake 0.4s ease;
+}
+@keyframes correctPop {
+  0%{transform:scale(1)} 50%{transform:scale(1.15)} 100%{transform:scale(1)}
+}
+@keyframes shake {
+  0%,100%{transform:translateX(0)} 25%{transform:translateX(-8px)} 75%{transform:translateX(8px)}
+}
+
+.hint-box {
+  background: #fff9c4;
+  border-radius: 14px;
+  padding: 12px 16px;
+  border: 2px solid #ffd740;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #5d4037;
+  margin-bottom: 12px;
+  display: none;
+}
+.hint-box.show { display: block; animation: pageIn 0.3s ease; }
+
+.next-btn, .try-again-btn {
+  width: 100%;
+  padding: 14px;
+  border-radius: 50px;
+  border: none;
+  font-family: 'Baloo 2', cursive;
+  font-weight: 900;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: none;
+}
+.next-btn.show, .try-again-btn.show { display: block; animation: pageIn 0.3s ease; }
+.next-btn {
+  background: linear-gradient(135deg,#ff9800,#f57c00);
+  color: white;
+  box-shadow: 0 4px 16px rgba(255,152,0,0.4);
+}
+.try-again-btn {
+  background: linear-gradient(135deg,#e91e63,#ad1457);
+  color: white;
+  box-shadow: 0 4px 16px rgba(233,30,99,0.3);
+  margin-top: 8px;
+}
+.next-btn:hover,.try-again-btn:hover { filter:brightness(1.1); transform:scale(1.02); }
+
+/* RESULT */
+.result-screen {
+  text-align: center;
+  padding: 16px 0;
+  display: none;
+}
+.result-screen.show { display: block; animation: bounceIn 0.5s ease; }
+.result-trophy { font-size: 5rem; }
+.result-title {
+  font-family: 'Baloo 2', cursive;
+  font-weight: 900;
+  font-size: 2rem;
+  background: linear-gradient(135deg,#ff9800,#ffd740,#66bb6a);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin: 8px 0;
+}
+.result-score {
+  font-family: 'Baloo 2', cursive;
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #1565c0;
+  margin-bottom: 16px;
+}
+.result-stars {
+  font-size: 2.5rem;
+  margin-bottom: 16px;
+  letter-spacing: 4px;
+}
+.restart-btn {
+  padding: 14px 32px;
+  border-radius: 50px;
+  border: none;
+  background: linear-gradient(135deg,#1976d2,#0288d1);
+  color: white;
+  font-family: 'Baloo 2', cursive;
+  font-weight: 900;
+  font-size: 1.2rem;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(25,118,210,0.4);
+  transition: all 0.2s;
+}
+.restart-btn:hover { filter:brightness(1.1); transform:scale(1.03); }
+
+/* FEEDBACK TOAST */
+.toast {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%) scale(0.7);
+  background: white;
+  border-radius: 24px;
+  padding: 24px 32px;
+  text-align: center;
+  box-shadow: 0 16px 48px rgba(0,0,0,0.25);
+  z-index: 200;
+  pointer-events: none;
+  opacity: 0;
+  transition: all 0.3s;
+}
+.toast.show { opacity:1; transform:translate(-50%,-50%) scale(1); }
+.toast-icon { font-size: 3rem; }
+.toast-text {
+  font-family: 'Baloo 2', cursive;
+  font-weight: 900;
+  font-size: 1.4rem;
+  color: #333;
+  margin-top: 4px;
+}
+.toast-sub { font-size: 0.9rem; color: #666; }
+
+/* ===== MUSIC BTN ===== */
+.music-btn {
+  position: fixed;
+  bottom: 16px; right: 16px;
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255,255,255,0.85);
+  font-size: 1.3rem;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  z-index: 50;
+  transition: transform 0.2s;
+}
+.music-btn:hover { transform: scale(1.1); }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 480px) {
+  .card { padding: 18px 15px; }
+  .nav-tab { font-size: 0.8rem; padding: 7px 12px; }
+}
+
+/* ===== CARA BERSUSUN ===== */
+.bersusun-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin: 10px 0;
+}
+.bersusun-box {
+  background: linear-gradient(135deg, #e3f2fd, #e8eaf6);
+  border-radius: 20px;
+  padding: 18px 24px;
+  border: 2px solid rgba(25,118,210,0.25);
+  display: inline-block;
+  min-width: 180px;
+}
+.bersusun-box.sub-theme {
+  background: linear-gradient(135deg, #fce4ec, #f3e5f5);
+  border-color: rgba(233,30,99,0.25);
+}
+.bersusun-row {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 2px;
+  font-family: 'Baloo 2', cursive;
+  font-weight: 900;
+  font-size: 2rem;
+  color: #1565c0;
+  line-height: 1.2;
+  min-height: 42px;
+  position: relative;
+}
+.bersusun-box.sub-theme .bersusun-row { color: #c62828; }
+.bersusun-op {
+  font-size: 1.6rem;
+  margin-right: 6px;
+  color: var(--green-dark);
+  width: 24px;
+  text-align: left;
+}
+.bersusun-box.sub-theme .bersusun-op { color: #c62828; }
+.bersusun-line {
+  border: none;
+  border-top: 3px solid #1565c0;
+  margin: 4px 0;
+  width: 100%;
+}
+.bersusun-box.sub-theme .bersusun-line { border-color: #c62828; }
+.bersusun-result-row {
+  display: flex;
+  justify-content: flex-end;
+  font-family: 'Baloo 2', cursive;
+  font-weight: 900;
+  font-size: 2.4rem;
+  color: var(--green-dark);
+  animation: bounceIn 0.5s ease;
+}
+.bersusun-box.sub-theme .bersusun-result-row { color: #c62828; }
+.digit-box {
+  width: 48px; height: 48px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 10px;
+  font-family: 'Baloo 2', cursive;
+  font-weight: 900;
+  font-size: 1.8rem;
+}
+.digit-puluhan { background: #bbdefb; color: #0d47a1; }
+.digit-satuan  { background: #b2dfdb; color: #004d40; }
+.digit-label {
+  font-size: 0.65rem;
+  font-weight: 800;
+  text-align: center;
+  color: #777;
+  margin-top: 2px;
+  letter-spacing: 0.5px;
+}
+.bersusun-explain {
+  background: #fffde7;
+  border-radius: 14px;
+  padding: 12px 16px;
+  border: 2px dashed var(--gold);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #5d4037;
+  line-height: 1.8;
+  width: 100%;
+}
+.step-highlight { background: var(--gold); border-radius: 6px; padding: 1px 6px; color: #333; }
+
+/* ===== MENGHITUNG MAJU / MUNDUR ===== */
+.maju-section {
+  margin-top: 6px;
+}
+.maju-controls {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+.maju-input-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  min-width: 100px;
+}
+.maju-label {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #555;
+}
+.maju-input {
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 2px solid #90caf9;
+  font-family: 'Baloo 2', cursive;
+  font-weight: 900;
+  font-size: 1.2rem;
+  color: #1565c0;
+  width: 100%;
+  text-align: center;
+  outline: none;
+}
+.maju-input:focus { border-color: #1976d2; }
+.maju-input.sub-input { border-color: #f48fb1; color: #c62828; }
+.maju-input.sub-input:focus { border-color: #e91e63; }
+.maju-btn {
+  padding: 10px 20px;
+  border-radius: 50px;
+  border: none;
+  background: linear-gradient(135deg, #1976d2, #0288d1);
+  color: white;
+  font-family: 'Baloo 2', cursive;
+  font-weight: 900;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  align-self: flex-end;
+  white-space: nowrap;
+}
+.maju-btn:hover { filter: brightness(1.1); transform: scale(1.03); }
+.maju-btn.sub-btn { background: linear-gradient(135deg, #e91e63, #ad1457); }
+
+.maju-nl-wrap {
+  overflow-x: auto;
+  padding: 12px 0 6px;
+  background: linear-gradient(135deg, #f0f7ff, #f9f3ff);
+  border-radius: 16px;
+  border: 2px solid rgba(25,118,210,0.15);
+  margin-bottom: 10px;
+}
+.maju-nl {
+  display: flex;
+  align-items: flex-end;
+  padding: 8px 20px 4px;
+  min-width: max-content;
+  position: relative;
+}
+.maju-nl-point {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  flex-shrink: 0;
+}
+.maju-nl-dot {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: white;
+  border: 3px solid #90a4ae;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Baloo 2', cursive;
+  font-weight: 800;
+  font-size: 0.78rem;
+  color: #546e7a;
+  transition: all 0.4s;
+  z-index: 1;
+  position: relative;
+}
+.maju-nl-dot.start-dot {
+  background: #1976d2;
+  border-color: #1976d2;
+  color: white;
+  transform: scale(1.25);
+  box-shadow: 0 0 0 4px rgba(25,118,210,0.25);
+}
+.maju-nl-dot.step-dot {
+  background: #ff9800;
+  border-color: #f57c00;
+  color: white;
+  transform: scale(1.18);
+  box-shadow: 0 0 0 3px rgba(255,152,0,0.25);
+}
+.maju-nl-dot.result-dot {
+  background: #43a047;
+  border-color: #2e7d32;
+  color: white;
+  transform: scale(1.35);
+  box-shadow: 0 0 0 5px rgba(67,160,71,0.3);
+}
+.maju-nl-dot.sub-start { background: #e91e63; border-color: #ad1457; }
+.maju-nl-dot.sub-step  { background: #ff9800; border-color: #f57c00; }
+.maju-nl-dot.sub-result { background: #c62828; border-color: #b71c1c; }
+
+.maju-nl-line {
+  width: 32px; height: 3px;
+  background: #cfd8dc;
+  flex-shrink: 0;
+  position: relative;
+}
+.maju-nl-line.active-line {
+  background: linear-gradient(90deg, #ff9800, #ffd740);
+}
+.maju-nl-line.sub-active-line {
+  background: linear-gradient(90deg, #e91e63, #f48fb1);
+}
+.maju-arrow {
+  position: absolute;
+  top: -22px;
+  font-size: 1.1rem;
+  text-align: center;
+  font-family: 'Baloo 2', cursive;
+  font-weight: 900;
+  color: #ff9800;
+  white-space: nowrap;
+  animation: popIn 0.3s ease both;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.maju-arrow.sub-arrow { color: #e91e63; }
+.maju-result-box {
+  background: linear-gradient(135deg, #e8f5e9, #f1f8e9);
+  border-radius: 14px;
+  padding: 12px 18px;
+  text-align: center;
+  border: 2px solid rgba(67,160,71,0.35);
+  font-family: 'Baloo 2', cursive;
+  font-weight: 900;
+  font-size: 1.3rem;
+  color: var(--green-dark);
+  animation: bounceIn 0.4s ease;
+}
+.maju-result-box.sub-result-box {
+  background: linear-gradient(135deg, #fce4ec, #f3e5f5);
+  border-color: rgba(233,30,99,0.35);
+  color: #c62828;
+}
+.steps-track {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 8px 0;
+  justify-content: center;
+}
+.step-chip {
+  background: white;
+  border: 2px solid #ff9800;
+  border-radius: 20px;
+  padding: 3px 10px;
+  font-family: 'Baloo 2', cursive;
+  font-weight: 800;
+  font-size: 0.85rem;
+  color: #e65100;
+  animation: popIn 0.3s ease both;
+}
+.step-chip.sub-chip { border-color: #e91e63; color: #880e4f; }
+
+/* ===== LUCK SPIN ===== */
+.spin-section { text-align: center; margin-bottom: 18px; }
+.spin-wheel-wrap {
+  position: relative; display: inline-block; margin: 0 auto 16px;
+}
+.spin-pointer {
+  position: absolute; top: -20px; left: 50%; transform: translateX(-50%);
+  font-size: 2.2rem; z-index: 10; filter: drop-shadow(0 2px 6px rgba(0,0,0,0.4));
+}
+#spinCanvas {
+  display: block; border-radius: 50%;
+  box-shadow: 0 8px 36px rgba(0,0,0,0.28); cursor: pointer;
+}
+.spin-btn {
+  padding: 13px 38px; border-radius: 50px; border: none;
+  background: linear-gradient(135deg, #ff9800, #f57c00);
+  color: white; font-family: 'Baloo 2', cursive; font-weight: 900;
+  font-size: 1.15rem; cursor: pointer;
+  box-shadow: 0 4px 16px rgba(255,152,0,0.4);
+  transition: all 0.2s; display: block; margin: 0 auto 8px;
+}
+.spin-btn:hover:not(:disabled) { filter: brightness(1.1); transform: scale(1.03); }
+.spin-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* Challenge reveal banner */
+.challenge-banner {
+  display: none;
+  border-radius: 22px; padding: 18px 20px; margin: 12px 0;
+  animation: bounceIn 0.5s ease; text-align: center;
+}
+.challenge-banner.show { display: block; }
+.challenge-level-badge {
+  display: inline-block; border-radius: 50px; padding: 4px 18px;
+  font-family: 'Baloo 2', cursive; font-weight: 900; font-size: 1rem;
+  letter-spacing: 1px; margin-bottom: 8px;
+}
+.lv1-badge { background: linear-gradient(135deg,#a5d6a7,#66bb6a); color: #1b5e20; }
+.lv2-badge { background: linear-gradient(135deg,#fff176,#ffd740); color: #e65100; }
+.lv3-badge { background: linear-gradient(135deg,#ef9a9a,#ef5350); color: white; }
+.challenge-title {
+  font-family: 'Baloo 2', cursive; font-weight: 900; font-size: 1.5rem;
+}
+.challenge-desc { font-size: 0.9rem; color: #555; font-weight: 600; margin-top: 4px; }
+.challenge-preview {
+  margin: 12px 0 4px; display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;
+}
+.preview-chip {
+  background: white; border-radius: 10px; padding: 5px 12px;
+  font-family: 'Baloo 2', cursive; font-weight: 800; font-size: 0.82rem;
+  color: #333; box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+/* Quiz level tag */
+.level-tag {
+  display: inline-flex; align-items: center; gap: 5px;
+  border-radius: 50px; padding: 4px 14px;
+  font-family: 'Baloo 2', cursive; font-weight: 900; font-size: 0.85rem;
+  margin-bottom: 8px;
+}
+.lv1-tag { background: #e8f5e9; color: #1b5e20; border: 2px solid #66bb6a; }
+.lv2-tag { background: #fffde7; color: #e65100; border: 2px solid #ffd740; }
+.lv3-tag { background: #fce4ec; color: #880e4f; border: 2px solid #ef5350; }
+
+/* Question counter dots */
+.q-dots { display: flex; gap: 8px; justify-content: center; margin-bottom: 10px; }
+.q-dot {
+  width: 14px; height: 14px; border-radius: 50%;
+  background: #ddd; transition: all 0.3s;
+}
+.q-dot.done { background: #66bb6a; }
+.q-dot.current { background: var(--orange); transform: scale(1.3); }
+
+/* ===== AWARD / LENCANA ===== */
+.award-overlay {
+  display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55);
+  z-index: 300; align-items: center; justify-content: center;
+}
+.award-overlay.show { display: flex; animation: fadeIn 0.3s ease; }
+@keyframes fadeIn { from{opacity:0} to{opacity:1} }
+
+.award-box {
+  background: white; border-radius: 30px; padding: 32px 28px;
+  text-align: center; max-width: 340px; width: 90%;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+  animation: bounceIn 0.5s ease;
+  position: relative; overflow: hidden;
+}
+.award-box::before {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(255,215,64,0.08), rgba(255,152,0,0.08));
+  pointer-events: none;
+}
+.award-confetti { font-size: 2rem; letter-spacing: 6px; margin-bottom: 6px; }
+.award-badge-icon {
+  font-size: 5rem; display: block; margin: 8px 0;
+  animation: floatUpDown 2s ease-in-out infinite;
+}
+.award-badge-name {
+  font-family: 'Baloo 2', cursive; font-weight: 900;
+  font-size: 1.6rem; margin-bottom: 4px;
+}
+.award-badge-desc {
+  font-size: 0.95rem; color: #666; font-weight: 600;
+  margin-bottom: 16px; line-height: 1.5;
+}
+.award-score-row {
+  background: linear-gradient(135deg, #fff9c4, #fffde7);
+  border-radius: 14px; padding: 10px 16px; margin-bottom: 16px;
+  border: 2px solid var(--gold);
+  font-family: 'Baloo 2', cursive; font-weight: 800; font-size: 1rem;
+}
+.award-btn {
+  padding: 12px 32px; border-radius: 50px; border: none;
+  font-family: 'Baloo 2', cursive; font-weight: 900; font-size: 1.1rem;
+  cursor: pointer; transition: all 0.2s; color: white;
+  background: linear-gradient(135deg, #1976d2, #0288d1);
+  box-shadow: 0 4px 16px rgba(25,118,210,0.35);
+}
+.award-btn:hover { filter: brightness(1.1); transform: scale(1.03); }
+
+/* Badge collection */
+.badge-collection { margin-top: 6px; }
+.badge-coll-title {
+  font-family: 'Baloo 2', cursive; font-weight: 800;
+  color: var(--green-dark); font-size: 1rem; margin-bottom: 10px;
+}
+.badge-grid {
+  display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;
+}
+.badge-item {
+  width: 64px; text-align: center; opacity: 0.3;
+  transition: all 0.4s; filter: grayscale(1);
+}
+.badge-item.earned { opacity: 1; filter: none; animation: popIn 0.4s ease; }
+.badge-item .b-icon { font-size: 2.4rem; display: block; }
+.badge-item .b-label {
+  font-size: 0.68rem; font-weight: 700; color: #555;
+  line-height: 1.2; margin-top: 2px;
+}
+</style>
+</head>
+<body>
+
+<!-- Background Decoration -->
+<div class="bg-deco">
+  <div class="cloud-el c1"></div>
+  <div class="cloud-el c2"></div>
+  <div class="cloud-el c3"></div>
+  <div class="float-emoji" style="left:5%;top:30%;animation-delay:0s">🌲</div>
+  <div class="float-emoji" style="left:90%;top:25%;animation-delay:1s">🌳</div>
+  <div class="float-emoji" style="left:15%;top:70%;animation-delay:2s">🐝</div>
+  <div class="float-emoji" style="left:80%;top:65%;animation-delay:0.5s">🌸</div>
+  <div class="mountain">
+    <svg viewBox="0 0 1200 200" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="0,200 200,60 400,200" fill="#5d8a3c" opacity="0.5"/>
+      <polygon points="150,200 400,20 650,200" fill="#4a7a2e" opacity="0.6"/>
+      <polygon points="450,200 700,40 950,200" fill="#3d6b24" opacity="0.65"/>
+      <polygon points="700,200 1000,10 1200,200" fill="#4a7a2e" opacity="0.55"/>
+      <polygon points="400,20 370,65 430,65" fill="white" opacity="0.85"/>
+      <polygon points="1000,10 972,55 1028,55" fill="white" opacity="0.85"/>
+      <rect x="0" y="185" width="1200" height="15" fill="#66bb6a" opacity="0.5"/>
+    </svg>
+  </div>
+</div>
+
+<!-- Toast Feedback -->
+<div class="toast" id="toast">
+  <div class="toast-icon" id="toastIcon">🎉</div>
+  <div class="toast-text" id="toastText">Benar!</div>
+  <div class="toast-sub" id="toastSub">+10 poin</div>
+</div>
+
+<!-- Music Button -->
+<button class="music-btn" id="musicBtn" onclick="toggleMusic()">🎵</button>
+
+<div class="app">
+
+  <div class="header">
+    <div class="header-title">🏔️ BELAJAR MATEMATIKA 🌿</div>
+    <div class="header-sub">Penjumlahan & Pengurangan · Kelas 2 SD</div>
+  </div>
+
+  <!-- Nav Tabs -->
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showPage('pg-bilangan',this)">🔢 Bilangan</button>
+    <button class="nav-tab" onclick="showPage('pg-jumlah',this)">➕ Penjumlahan</button>
+    <button class="nav-tab" onclick="showPage('pg-kurang',this)">➖ Pengurangan</button>
+    <button class="nav-tab" onclick="showPage('pg-cerita',this)">📖 Soal Cerita</button>
+    <button class="nav-tab" onclick="showPage('pg-latihan',this)">🎮 Latihan</button>
+  </div>
+
+  <!-- =================== PAGE 1: BILANGAN =================== -->
+  <div class="page active" id="pg-bilangan">
+    <div class="card">
+      <div class="card-title">🔢 Mengenal Bilangan 1 – 50</div>
+      <p style="font-size:0.95rem;color:#555;margin-bottom:14px;">Klik angka untuk melihat jumlahnya dengan benda-benda!</p>
+      
+      <!-- Row 1-10 -->
+      <div style="margin-bottom:8px">
+        <div style="font-size:0.75rem;font-weight:700;color:#888;margin-bottom:6px;">1 – 10</div>
+        <div class="number-showcase" id="numRow1"></div>
+      </div>
+      <div style="margin-bottom:8px">
+        <div style="font-size:0.75rem;font-weight:700;color:#888;margin-bottom:6px;">11 – 20</div>
+        <div class="number-showcase" id="numRow2"></div>
+      </div>
+      <div style="margin-bottom:8px">
+        <div style="font-size:0.75rem;font-weight:700;color:#888;margin-bottom:6px;">21 – 30</div>
+        <div class="number-showcase" id="numRow3"></div>
+      </div>
+      <div style="margin-bottom:8px">
+        <div style="font-size:0.75rem;font-weight:700;color:#888;margin-bottom:6px;">31 – 40</div>
+        <div class="number-showcase" id="numRow4"></div>
+      </div>
+      <div style="margin-bottom:8px">
+        <div style="font-size:0.75rem;font-weight:700;color:#888;margin-bottom:6px;">41 – 50</div>
+        <div class="number-showcase" id="numRow5"></div>
+      </div>
+
+      <div class="object-display" id="objDisplay">
+        <div style="font-size:2rem;color:#aaa;">👆 Klik angka di atas!</div>
+      </div>
+      <div id="objCountLabel" class="obj-count-label"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📏 Garis Bilangan</div>
+      <p style="font-size:0.9rem;color:#555;margin-bottom:10px;">Arahkan ke angka untuk melihat posisinya di garis bilangan!</p>
+      <div class="number-line-wrap">
+        <div class="number-line" id="numberLine"></div>
+      </div>
+      <div id="nlInfo" style="text-align:center;font-family:'Baloo 2',cursive;font-weight:800;font-size:1.2rem;color:var(--sky-dark);margin-top:6px;min-height:30px;"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">💡 Nilai Tempat Puluhan & Satuan</div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div id="nilaiTempat" style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;"></div>
+        <div style="background:#f3e5f5;border-radius:14px;padding:12px;text-align:center;border:2px dashed #ab47bc;">
+          <div style="font-size:0.85rem;font-weight:700;color:#6a1b9a;margin-bottom:4px;">Contoh: Angka <b id="ntNum">27</b></div>
+          <div style="font-family:'Baloo 2',cursive;font-weight:900;font-size:1.3rem;color:#6a1b9a;" id="ntExplain">= 2 puluhan + 7 satuan</div>
+          <div style="font-size:2rem;margin-top:8px;" id="ntVisual"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================== PAGE 2: PENJUMLAHAN =================== -->
+  <div class="page" id="pg-jumlah">
+    <div class="card">
+      <div class="card-title">➕ Apa itu Penjumlahan?</div>
+      <div class="concept-box">
+        <p style="font-size:0.95rem;color:#333;line-height:1.6;">
+          Penjumlahan adalah <b>menggabungkan dua kelompok benda</b> menjadi satu kelompok yang lebih besar.<br>
+          Kita menggunakan tanda <b style="color:var(--green-dark);font-size:1.1rem">➕</b> untuk menjumlahkan.
+        </p>
+        <div class="concept-equation" id="addEquation">
+          <span class="eq-part" id="addA">5</span>
+          <span class="eq-part eq-plus"> + </span>
+          <span class="eq-part" id="addB">3</span>
+          <span class="eq-part eq-equals"> = </span>
+          <span class="eq-part eq-result" id="addResult">8</span>
+        </div>
+      </div>
+
+      <div class="visual-add" id="addVisual"></div>
+
+      <div class="slider-section">
+        <div class="slider-label">🍎 Kelompok Pertama: <span id="sliderAVal">5</span></div>
+        <input type="range" min="1" max="20" value="5" id="sliderA" oninput="updateAdd()">
+        <div class="slider-label">🌸 Kelompok Kedua: <span id="sliderBVal">3</span></div>
+        <input type="range" min="1" max="20" value="3" id="sliderB" oninput="updateAdd()">
+        <div class="result-announce" id="addAnnounce">5 + 3 = 8 🎉</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🌿 Cara Menghitung dengan Jari</div>
+      <div style="background:#e8f5e9;border-radius:16px;padding:16px;border:2px dashed #66bb6a;">
+        <div style="font-size:0.95rem;color:#333;line-height:1.8;font-weight:600;">
+          <div>📌 Contoh: <b>4 + 3 = ?</b></div>
+          <div>1️⃣ Bentangkan <b>4 jari</b> di tangan kiri</div>
+          <div>2️⃣ Hitung <b>3 jari lagi</b> mulai dari 5, 6, 7...</div>
+          <div>3️⃣ Hasilnya: <b style="color:var(--green-dark);font-size:1.2rem">7 ✅</b></div>
+        </div>
+      </div>
+      <div style="text-align:center;font-size:3rem;margin-top:12px;letter-spacing:8px;">🤚🤚</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📊 Tabel Penjumlahan (1–10)</div>
+      <div style="overflow-x:auto;">
+        <table id="addTable" style="border-collapse:collapse;font-family:'Baloo 2',cursive;font-weight:700;font-size:0.85rem;min-width:280px;"></table>
+      </div>
+    </div>
+
+    <!-- CARA BERSUSUN PENJUMLAHAN -->
+    <div class="card">
+      <div class="card-title">📝 Cara Bersusun (Penjumlahan)</div>
+      <p style="font-size:0.9rem;color:#555;margin-bottom:12px;">Tulis angka ke bawah, lalu jumlahkan mulai dari <b>satuan</b> dulu, kemudian <b>puluhan</b>!</p>
+      <div class="maju-controls">
+        <div class="maju-input-wrap">
+          <div class="maju-label">Angka Pertama</div>
+          <input class="maju-input" type="number" id="bsAddA" min="1" max="49" value="23" oninput="renderBersusunAdd()">
+        </div>
+        <div class="maju-input-wrap">
+          <div class="maju-label">Angka Kedua</div>
+          <input class="maju-input" type="number" id="bsAddB" min="1" max="49" value="15" oninput="renderBersusunAdd()">
+        </div>
+      </div>
+      <div class="bersusun-wrap" id="bersusunAddWrap"></div>
+    </div>
+
+    <!-- MENGHITUNG MAJU -->
+    <div class="card">
+      <div class="card-title">🐾 Menghitung Maju (Garis Bilangan)</div>
+      <p style="font-size:0.9rem;color:#555;margin-bottom:12px;">Mulai dari angka pertama, lalu <b>lompat maju</b> sebanyak angka kedua. Lihat pergerakan di garis bilangan!</p>
+      <div class="maju-controls">
+        <div class="maju-input-wrap">
+          <div class="maju-label">Mulai dari</div>
+          <input class="maju-input" type="number" id="majuA" min="0" max="30" value="4" oninput="renderMaju()">
+        </div>
+        <div class="maju-input-wrap">
+          <div class="maju-label">Lompat maju</div>
+          <input class="maju-input" type="number" id="majuB" min="1" max="20" value="3" oninput="renderMaju()">
+        </div>
+      </div>
+      <div class="maju-nl-wrap">
+        <div class="maju-nl" id="majuNL"></div>
+      </div>
+      <div id="majuSteps" class="steps-track"></div>
+      <div id="majuResult" class="maju-result-box" style="display:none;"></div>
+    </div>
+  </div>
+
+  <!-- =================== PAGE 3: PENGURANGAN =================== -->
+  <div class="page" id="pg-kurang">
+    <div class="card">
+      <div class="card-title">➖ Apa itu Pengurangan?</div>
+      <div class="concept-box" style="background:linear-gradient(135deg,#fce4ec,#f3e5f5);border-color:rgba(233,30,99,0.2);">
+        <p style="font-size:0.95rem;color:#333;line-height:1.6;">
+          Pengurangan adalah <b>mengambil sejumlah benda dari kelompok</b> sehingga jumlahnya berkurang.<br>
+          Kita menggunakan tanda <b style="color:#c62828;font-size:1.1rem">➖</b> untuk mengurangi.
+        </p>
+        <div class="concept-equation" style="color:#c62828;" id="subEquation">
+          <span class="eq-part" id="subA">8</span>
+          <span class="eq-part" style="color:#c62828;"> - </span>
+          <span class="eq-part" id="subB">3</span>
+          <span class="eq-part eq-equals"> = </span>
+          <span class="eq-part eq-result" id="subResult">5</span>
+        </div>
+      </div>
+
+      <div class="sub-visual" id="subVisual"></div>
+
+      <div class="slider-section">
+        <div class="slider-label">🍓 Jumlah Awal: <span id="subSliderAVal">8</span></div>
+        <input type="range" min="2" max="20" value="8" id="subSliderA" oninput="updateSub()" style="background:linear-gradient(90deg,#f48fb1,#e91e63);">
+        <div class="slider-label">✂️ Dikurangi: <span id="subSliderBVal">3</span></div>
+        <input type="range" min="1" max="19" value="3" id="subSliderB" oninput="updateSub()" style="background:linear-gradient(90deg,#f48fb1,#e91e63);">
+        <div class="result-announce" id="subAnnounce" style="color:#c62828;">8 - 3 = 5 ✅</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🌿 Cara Menghitung Pengurangan</div>
+      <div style="background:#fce4ec;border-radius:16px;padding:16px;border:2px dashed #e91e63;">
+        <div style="font-size:0.95rem;color:#333;line-height:1.8;font-weight:600;">
+          <div>📌 Contoh: <b>9 - 4 = ?</b></div>
+          <div>1️⃣ Mulai dari angka <b>9</b></div>
+          <div>2️⃣ Hitung mundur <b>4 langkah</b>: 8, 7, 6, 5...</div>
+          <div>3️⃣ Hasilnya: <b style="color:#c62828;font-size:1.2rem">5 ✅</b></div>
+        </div>
+      </div>
+      <div class="number-line-wrap" style="margin-top:12px;">
+        <div class="number-line" id="subNumberLine"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">💡 Hubungan Penjumlahan & Pengurangan</div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div style="background:#e8eaf6;border-radius:14px;padding:14px;border:2px dashed #5c6bc0;font-family:'Baloo 2',cursive;font-size:1.1rem;font-weight:800;text-align:center;color:#283593;">
+          5 + 3 = 8
+        </div>
+        <div style="text-align:center;font-size:1.5rem;">⬇️ maka kebalikannya ⬇️</div>
+        <div style="background:#fce4ec;border-radius:14px;padding:14px;border:2px dashed #e91e63;font-family:'Baloo 2',cursive;font-size:1.1rem;font-weight:800;text-align:center;color:#880e4f;">
+          8 - 3 = 5 &nbsp;&nbsp;|&nbsp;&nbsp; 8 - 5 = 3
+        </div>
+      </div>
+    </div>
+
+    <!-- CARA BERSUSUN PENGURANGAN -->
+    <div class="card">
+      <div class="card-title">📝 Cara Bersusun (Pengurangan)</div>
+      <p style="font-size:0.9rem;color:#555;margin-bottom:12px;">Tulis angka ke bawah, kurangi mulai dari <b>satuan</b> dulu, kemudian <b>puluhan</b>!</p>
+      <div class="maju-controls">
+        <div class="maju-input-wrap">
+          <div class="maju-label">Angka Awal</div>
+          <input class="maju-input sub-input" type="number" id="bsSubA" min="2" max="50" value="35" oninput="renderBersusunSub()">
+        </div>
+        <div class="maju-input-wrap">
+          <div class="maju-label">Dikurangi</div>
+          <input class="maju-input sub-input" type="number" id="bsSubB" min="1" max="49" value="12" oninput="renderBersusunSub()">
+        </div>
+      </div>
+      <div class="bersusun-wrap" id="bersusunSubWrap"></div>
+    </div>
+
+    <!-- MENGHITUNG MUNDUR -->
+    <div class="card">
+      <div class="card-title">🐾 Menghitung Mundur (Garis Bilangan)</div>
+      <p style="font-size:0.9rem;color:#555;margin-bottom:12px;">Mulai dari angka awal, lalu <b>lompat mundur</b> sebanyak angka pengurang. Lihat pergerakan di garis bilangan!</p>
+      <div class="maju-controls">
+        <div class="maju-input-wrap">
+          <div class="maju-label">Mulai dari</div>
+          <input class="maju-input sub-input" type="number" id="mundurA" min="2" max="20" value="9" oninput="renderMundur()">
+        </div>
+        <div class="maju-input-wrap">
+          <div class="maju-label">Lompat mundur</div>
+          <input class="maju-input sub-input" type="number" id="mundurB" min="1" max="19" value="4" oninput="renderMundur()">
+        </div>
+      </div>
+      <div class="maju-nl-wrap">
+        <div class="maju-nl" id="mundurNL"></div>
+      </div>
+      <div id="mundurSteps" class="steps-track"></div>
+      <div id="mundurResult" class="maju-result-box sub-result-box" style="display:none;"></div>
+    </div>
+  </div>
+
+  <!-- =================== PAGE 4: SOAL CERITA =================== -->
+  <div class="page" id="pg-cerita">
+    <div class="card">
+      <div class="card-title">📖 Soal Cerita Matematika</div>
+      <p style="font-size:0.9rem;color:#555;margin-bottom:14px;">Soal cerita adalah soal yang ditulis dalam bentuk cerita. Kita harus memahami ceritanya terlebih dahulu!</p>
+
+      <!-- Story carousel -->
+      <div id="storyContainer"></div>
+      <div class="story-nav" id="storyNav"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🧠 Langkah Mengerjakan Soal Cerita</div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div style="background:#e3f2fd;border-radius:14px;padding:12px 16px;border-left:5px solid #1976d2;">
+          <b style="color:#1565c0;">Langkah 1 📖</b><br>
+          <span style="font-size:0.95rem;">Baca ceritanya dengan teliti</span>
+        </div>
+        <div style="background:#e8f5e9;border-radius:14px;padding:12px 16px;border-left:5px solid #388e3c;">
+          <b style="color:#2e7d32;">Langkah 2 🔍</b><br>
+          <span style="font-size:0.95rem;">Temukan: <b>Ada berapa?</b> dan <b>Apa yang terjadi?</b></span>
+        </div>
+        <div style="background:#fff3e0;border-radius:14px;padding:12px 16px;border-left:5px solid #f57c00;">
+          <b style="color:#e65100;">Langkah 3 ✏️</b><br>
+          <span style="font-size:0.95rem;">Tulis kalimat matematikanya: angka ➕/➖ angka = ?</span>
+        </div>
+        <div style="background:#f3e5f5;border-radius:14px;padding:12px 16px;border-left:5px solid #7b1fa2;">
+          <b style="color:#6a1b9a;">Langkah 4 ✅</b><br>
+          <span style="font-size:0.95rem;">Hitung dan temukan jawabannya!</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================== PAGE 5: LATIHAN =================== -->
+  <div class="page" id="pg-latihan">
+
+    <!-- AWARD OVERLAY -->
+    <div class="award-overlay" id="awardOverlay">
+      <div class="award-box">
+        <div class="award-confetti" id="awardConfetti">🎊🎉🎊</div>
+        <span class="award-badge-icon" id="awardIcon">🏅</span>
+        <div class="award-badge-name" id="awardName">Lencana!</div>
+        <div class="award-badge-desc" id="awardDesc">Kamu berhasil!</div>
+        <div class="award-score-row" id="awardScoreRow">⭐ 0 poin &nbsp;|&nbsp; ✅ 0/3 benar</div>
+        <button class="award-btn" onclick="closeAward()">🎰 Putar Lagi!</button>
+      </div>
+    </div>
+
+    <!-- SPIN SECTION -->
+    <div class="card" id="spinCard">
+      <div class="card-title">🎰 Putar Roda Tantangan!</div>
+      <p style="font-size:0.9rem;color:#555;margin-bottom:14px;">Putar roda untuk mendapat tantangan soal. Setiap putaran berisi <b>3 soal</b> sesuai levelnya!</p>
+
+      <div class="spin-section">
+        <div class="spin-wheel-wrap">
+          <div class="spin-pointer">▼</div>
+          <canvas id="spinCanvas" width="270" height="270"></canvas>
+        </div>
+        <button class="spin-btn" id="spinBtn" onclick="doSpin()">🎰 PUTAR RODA!</button>
+        <div style="font-size:0.8rem;color:#888;font-weight:600;">Klik tombol atau klik roda untuk memutar</div>
+      </div>
+
+      <!-- Challenge reveal -->
+      <div class="challenge-banner" id="challengeBanner">
+        <div class="challenge-level-badge" id="challengeLevelBadge">Level 1 ⭐</div>
+        <div class="challenge-title" id="challengeTitle">Tantangan Mudah!</div>
+        <div class="challenge-desc" id="challengeDesc">3 soal penjumlahan bilangan kecil</div>
+        <div class="challenge-preview" id="challengePreview"></div>
+        <button class="spin-btn" style="margin-top:14px;background:linear-gradient(135deg,#43a047,#2e7d32);" onclick="startChallenge()">▶ Mulai Tantangan!</button>
+      </div>
+    </div>
+
+    <!-- QUIZ AREA -->
+    <div id="quizArea" style="display:none;">
+      <div class="qscore-row">
+        <div class="qscore-chip" id="qLevelChip">⭐ Level 1</div>
+        <div class="qscore-chip">✅ <span id="qCorrect">0</span>/3</div>
+        <div class="qscore-chip">❤️ <span id="qHearts">3</span></div>
+      </div>
+      <div class="q-dots" id="qDots">
+        <div class="q-dot current" id="dot0"></div>
+        <div class="q-dot" id="dot1"></div>
+        <div class="q-dot" id="dot2"></div>
+      </div>
+
+      <div class="card" id="qCard">
+        <div style="text-align:center;margin-bottom:6px;">
+          <span class="level-tag" id="qLevelTag">⭐ Level 1 — Mudah</span>
+        </div>
+        <div class="q-box">
+          <div><span class="q-type-tag" id="qTag">Penjumlahan</span></div>
+          <div class="q-text" id="qText">Memuat soal...</div>
+          <div class="q-visual" id="qVisual"></div>
+        </div>
+        <div class="hint-box" id="hintBox">💡 <span id="hintText"></span></div>
+        <div class="ans-grid" id="ansGrid"></div>
+        <button class="next-btn" id="nextBtn" onclick="nextQuestion()">Lanjut ➡️</button>
+        <button class="try-again-btn" id="tryAgainBtn" onclick="tryAgain()">Coba Lagi 🔄</button>
+      </div>
+    </div>
+
+    <!-- BADGE COLLECTION -->
+    <div class="card" id="badgeCard" style="margin-top:4px;">
+      <div class="badge-coll-title">🏅 Koleksi Lencana Kamu</div>
+      <div class="badge-grid" id="badgeGrid"></div>
+      <div style="font-size:0.8rem;color:#aaa;text-align:center;margin-top:8px;" id="badgeHint">Selesaikan tantangan untuk mendapat lencana!</div>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+// =============================================
+// AUDIO
+// =============================================
+let audioCtx = null, musicOn = false, melTimer = null;
+const MEL = [523,659,784,880,1047,880,784,659,523,659,784,880,1047,784,659,523];
+let melIdx = 0;
+function getAC() { if(!audioCtx) audioCtx=new(window.AudioContext||window.webkitAudioContext)(); return audioCtx; }
+function playNote(f,d,v=0.1) {
+  const ctx=getAC(),o=ctx.createOscillator(),g=ctx.createGain();
+  o.connect(g);g.connect(ctx.destination);
+  o.type='triangle';o.frequency.value=f;
+  g.gain.setValueAtTime(v,ctx.currentTime);
+  g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+d);
+  o.start();o.stop(ctx.currentTime+d);
+}
+function playMel() { if(!musicOn)return; playNote(MEL[melIdx%MEL.length],0.3); melIdx++; melTimer=setTimeout(playMel,370); }
+function stopMel() { clearTimeout(melTimer); }
+function toggleMusic() {
+  musicOn=!musicOn;
+  document.getElementById('musicBtn').textContent=musicOn?'🎵':'🔇';
+  if(musicOn){getAC();playMel();}else stopMel();
+}
+function sfx(t) {
+  if(!audioCtx)return;
+  if(t==='ok'){playNote(880,0.12,0.15);setTimeout(()=>playNote(1047,0.18,0.15),150);}
+  if(t==='no'){playNote(180,0.3,0.12);}
+}
+
+// =============================================
+// NAV
+// =============================================
+function showPage(id, btn) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// =============================================
+// PAGE 1: BILANGAN
+// =============================================
+const OBJ_EMOJIS = ['🍎','🌸','⭐','🐝','🦋','🌺','🐣','🍓','🌈','🐟'];
+
+function buildNumberRows() {
+  const colors = ['bg1','bg2','bg3','bg4','bg5'];
+  const ranges = [[1,10,'numRow1'],[11,20,'numRow2'],[21,30,'numRow3'],[31,40,'numRow4'],[41,50,'numRow5']];
+  ranges.forEach(([start,end,rowId]) => {
+    const row = document.getElementById(rowId);
+    for(let i=start;i<=end;i++) {
+      const b = document.createElement('div');
+      b.className = 'num-bubble ' + colors[Math.floor(Math.random()*5)];
+      b.textContent = i;
+      b.onclick = () => showObjects(i, b);
+      row.appendChild(b);
+    }
+  });
+}
+
+function showObjects(n, btn) {
+  document.querySelectorAll('.num-bubble').forEach(b=>b.classList.remove('active-num'));
+  btn.classList.add('active-num');
+  const disp = document.getElementById('objDisplay');
+  disp.innerHTML = '';
+  const emoji = OBJ_EMOJIS[n % OBJ_EMOJIS.length];
+  for(let i=0;i<n;i++) {
+    const s = document.createElement('span');
+    s.className='obj-emoji';
+    s.textContent=emoji;
+    s.style.animationDelay=(i*0.03)+'s';
+    disp.appendChild(s);
+  }
+  document.getElementById('objCountLabel').textContent = `${n} ${emoji} = ${n} buah`;
+  // nilai tempat
+  updateNilaiTempat(n);
+}
+
+function buildNumberLine() {
+  const nl = document.getElementById('numberLine');
+  for(let i=0;i<=20;i++) {
+    if(i>0) { const l=document.createElement('div'); l.className='nl-line'; nl.appendChild(l); }
+    const pt=document.createElement('div'); pt.className='nl-point';
+    const tick=document.createElement('div'); tick.className='nl-tick';
+    const dot=document.createElement('div'); dot.className='nl-dot'; dot.textContent=i;
+    pt.appendChild(tick); pt.appendChild(dot);
+    pt.onmouseenter=()=>{ 
+      document.querySelectorAll('.nl-point').forEach(p=>p.classList.remove('hl'));
+      pt.classList.add('hl');
+      document.getElementById('nlInfo').textContent=`Angka ${i} ada di posisi ke-${i} pada garis bilangan`;
+    };
+    nl.appendChild(pt);
+  }
+}
+
+function updateNilaiTempat(n) {
+  const puluhan = Math.floor(n/10);
+  const satuan = n%10;
+  document.getElementById('ntNum').textContent=n;
+  document.getElementById('ntExplain').textContent=`= ${puluhan} puluhan + ${satuan} satuan`;
+  let vis='';
+  for(let i=0;i<puluhan;i++) vis+='🟦';
+  vis+=' ';
+  for(let i=0;i<satuan;i++) vis+='🟨';
+  document.getElementById('ntVisual').textContent=vis;
+}
+
+// =============================================
+// PAGE 2: PENJUMLAHAN
+// =============================================
+function updateAdd() {
+  const a=parseInt(document.getElementById('sliderA').value);
+  const b=parseInt(document.getElementById('sliderB').value);
+  document.getElementById('sliderAVal').textContent=a;
+  document.getElementById('sliderBVal').textContent=b;
+  document.getElementById('addA').textContent=a;
+  document.getElementById('addB').textContent=b;
+  document.getElementById('addResult').textContent=a+b;
+  document.getElementById('addAnnounce').textContent=`${a} + ${b} = ${a+b} 🎉`;
+  renderAddVisual(a,b);
+}
+
+function renderAddVisual(a,b) {
+  const vis = document.getElementById('addVisual');
+  vis.innerHTML='';
+  const grpA=document.createElement('div'); grpA.className='add-group add-group-a';
+  const grpB=document.createElement('div'); grpB.className='add-group add-group-b';
+  const grpT=document.createElement('div'); grpT.className='add-group add-group-total';
+  const maxShow=15;
+  for(let i=0;i<Math.min(a,maxShow);i++){ const d=document.createElement('div');d.className='item-dot';d.textContent='🍎';d.style.animationDelay=(i*0.05)+'s';grpA.appendChild(d); }
+  if(a>maxShow){ const e=document.createElement('div');e.style.fontSize='0.75rem';e.style.fontWeight='800';e.style.width='100%';e.style.textAlign='center';e.textContent=`+${a-maxShow} lagi`;grpA.appendChild(e); }
+  for(let i=0;i<Math.min(b,maxShow);i++){ const d=document.createElement('div');d.className='item-dot';d.textContent='🌸';d.style.animationDelay=(i*0.05)+'s';grpB.appendChild(d); }
+  if(b>maxShow){ const e=document.createElement('div');e.style.fontSize='0.75rem';e.style.fontWeight='800';e.style.width='100%';e.style.textAlign='center';e.textContent=`+${b-maxShow} lagi`;grpB.appendChild(e); }
+  const total=a+b;
+  for(let i=0;i<Math.min(total,maxShow*2);i++){ const d=document.createElement('div');d.className='item-dot';d.textContent=i<a?'🍎':'🌸';d.style.animationDelay=(i*0.03)+'s';grpT.appendChild(d); }
+  if(total>maxShow*2){ const e=document.createElement('div');e.style.fontSize='0.75rem';e.style.fontWeight='800';e.style.width='100%';e.style.textAlign='center';e.textContent=`= ${total}`;grpT.appendChild(e); }
+  const op1=document.createElement('div'); op1.className='add-op'; op1.textContent='+';
+  const op2=document.createElement('div'); op2.className='add-op'; op2.textContent='=';
+  vis.appendChild(grpA); vis.appendChild(op1); vis.appendChild(grpB); vis.appendChild(op2); vis.appendChild(grpT);
+}
+
+function buildAddTable() {
+  const tbl = document.getElementById('addTable');
+  let html = '<tr><td style="padding:4px;background:#e3f2fd;border-radius:4px;text-align:center;font-weight:900;color:#1565c0;">+</td>';
+  for(let i=1;i<=10;i++) html+=`<td style="padding:4px;background:#bbdefb;text-align:center;font-weight:800;color:#0d47a1;">${i}</td>`;
+  html+='</tr>';
+  for(let r=1;r<=10;r++){
+    html+=`<tr><td style="padding:4px;background:#bbdefb;text-align:center;font-weight:800;color:#0d47a1;">${r}</td>`;
+    for(let c=1;c<=10;c++){
+      const sum=r+c;
+      const bg=sum<=10?'#e8f5e9':sum<=20?'#fff9c4':'#fce4ec';
+      html+=`<td style="padding:4px;background:${bg};text-align:center;font-weight:700;font-size:0.82rem;cursor:pointer;border-radius:3px;" onclick="highlightSum(this,${r},${c},${sum})">${sum}</td>`;
+    }
+    html+='</tr>';
+  }
+  tbl.innerHTML=html;
+}
+
+function highlightSum(el,r,c,sum) {
+  document.querySelectorAll('#addTable td').forEach(td=>td.style.outline='');
+  el.style.outline='3px solid orange';
+  el.style.borderRadius='4px';
+}
+
+// =============================================
+// PAGE 3: PENGURANGAN
+// =============================================
+function updateSub() {
+  let a=parseInt(document.getElementById('subSliderA').value);
+  let bMax=a-1;
+  const bSlider=document.getElementById('subSliderB');
+  if(parseInt(bSlider.max)<bMax) bSlider.max=bMax;
+  let b=Math.min(parseInt(bSlider.value),bMax);
+  bSlider.value=b;
+  document.getElementById('subSliderAVal').textContent=a;
+  document.getElementById('subSliderBVal').textContent=b;
+  document.getElementById('subA').textContent=a;
+  document.getElementById('subB').textContent=b;
+  document.getElementById('subResult').textContent=a-b;
+  document.getElementById('subAnnounce').textContent=`${a} - ${b} = ${a-b} ✅`;
+  renderSubVisual(a,b);
+}
+
+function renderSubVisual(a,b) {
+  const vis=document.getElementById('subVisual');
+  vis.innerHTML='';
+  const row=document.createElement('div'); row.className='sub-row';
+  const emoji='🍓';
+  for(let i=0;i<Math.min(a,25);i++){
+    const d=document.createElement('div'); d.className='sub-item';
+    if(i>=a-b) d.classList.add('removed');
+    d.textContent=emoji;
+    d.style.transitionDelay=(i*0.04)+'s';
+    row.appendChild(d);
+  }
+  if(a>25){ const e=document.createElement('div');e.style.fontSize='0.75rem';e.style.fontWeight='800';e.style.color='#c62828';e.textContent=`(total ${a})`;row.appendChild(e); }
+  vis.appendChild(row);
+  const txt=document.createElement('div'); txt.className='sub-result-text';
+  txt.textContent=`${a} - ${b} = ${a-b} buah tersisa ✅`;
+  vis.appendChild(txt);
+}
+
+function buildSubNumberLine() {
+  const nl=document.getElementById('subNumberLine');
+  for(let i=0;i<=15;i++){
+    if(i>0){const l=document.createElement('div');l.className='nl-line';nl.appendChild(l);}
+    const pt=document.createElement('div'); pt.className='nl-point';
+    const tick=document.createElement('div'); tick.className='nl-tick';
+    const dot=document.createElement('div'); dot.className='nl-dot'; dot.textContent=i;
+    pt.appendChild(tick); pt.appendChild(dot);
+    nl.appendChild(pt);
+  }
+}
+
+// =============================================
+// PAGE 4: SOAL CERITA
+// =============================================
+const STORIES = [
+  { scene:'🍎🍎🍎🌳', title:'Kisah Apel Ibu', text:'Ibu mempunyai <b class="story-highlight">3 apel</b>. Kemudian Ibu membeli <b class="story-highlight">5 apel</b> lagi di pasar.', question:'Berapa jumlah semua apel Ibu?', type:'add', a:3, b:5, ans:8, kalimat:'3 + 5 = 8', icon:'➕', color:'#e3f2fd' },
+  { scene:'🐝🌸🌸🌸', title:'Lebah di Taman', text:'Ada <b class="story-highlight">9 lebah</b> hinggap di bunga. Lalu <b class="story-highlight">4 lebah</b> terbang pergi.', question:'Berapa lebah yang masih ada?', type:'sub', a:9, b:4, ans:5, kalimat:'9 - 4 = 5', icon:'➖', color:'#fce4ec' },
+  { scene:'🐟🏊🏊', title:'Ikan di Kolam', text:'Di kolam ada <b class="story-highlight">8 ikan merah</b> dan <b class="story-highlight">11 ikan emas</b>.', question:'Berapa jumlah semua ikan di kolam?', type:'add', a:8, b:11, ans:19, kalimat:'8 + 11 = 19', icon:'➕', color:'#e8f5e9' },
+  { scene:'🎈🎉🎊', title:'Balon Siti', text:'Siti punya <b class="story-highlight">18 balon</b>. Dia memberikan <b class="story-highlight">6 balon</b> ke temannya.', question:'Berapa balon Siti sekarang?', type:'sub', a:18, b:6, ans:12, kalimat:'18 - 6 = 12', icon:'➖', color:'#fff3e0' },
+  { scene:'📚📖🏫', title:'Buku Perpustakaan', text:'Perpustakaan punya <b class="story-highlight">22 buku cerita</b> dan <b class="story-highlight">16 buku pelajaran</b>.', question:'Berapa jumlah semua buku?', type:'add', a:22, b:16, ans:38, kalimat:'22 + 16 = 38', icon:'➕', color:'#f3e5f5' },
+];
+let storyIdx = 0;
+
+function buildStories() {
+  showStory(0);
+  const nav=document.getElementById('storyNav');
+  STORIES.forEach((_,i)=>{
+    const d=document.createElement('div');
+    d.className='story-dot'+(i===0?' active':'');
+    d.onclick=()=>showStory(i);
+    nav.appendChild(d);
+  });
+}
+
+function showStory(idx) {
+  storyIdx=idx;
+  const s=STORIES[idx];
+  const cont=document.getElementById('storyContainer');
+  cont.innerHTML=`
+    <div class="story-card" style="background:linear-gradient(135deg,${s.color},white);">
+      <div style="font-size:0.8rem;font-weight:800;color:#888;margin-bottom:4px;">Soal Cerita ${idx+1} dari ${STORIES.length}</div>
+      <div style="font-family:'Baloo 2',cursive;font-weight:900;font-size:1.1rem;color:#333;">${s.title}</div>
+      <div class="story-scene">${s.scene}</div>
+      <div class="story-text">${s.text}</div>
+      <div style="margin-top:10px;font-size:1rem;font-weight:800;color:#333;">❓ ${s.question}</div>
+    </div>
+    <div class="story-solve-box">
+      <div class="story-solve-title">🔍 Cara Menyelesaikannya:</div>
+      <div style="font-size:0.9rem;color:#444;font-weight:600;line-height:1.7;">
+        <div>📌 Yang diketahui: <b>${s.a}</b> dan <b>${s.b}</b></div>
+        <div>📌 Operasi: <b>${s.type==='add'?'Penjumlahan ➕':'Pengurangan ➖'}</b></div>
+      </div>
+      <div class="kalimat-math">${s.kalimat}</div>
+      <div style="text-align:center;font-family:'Baloo 2',cursive;font-weight:900;font-size:1.2rem;color:var(--green-dark);">
+        Jawabannya: <span style="font-size:1.8rem;color:var(--orange);">${s.ans}</span> ✅
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;justify-content:center;margin-top:10px;">
+      <button onclick="showStory(${Math.max(0,idx-1)})" style="padding:8px 16px;border-radius:20px;border:none;background:#1976d2;color:white;font-family:'Baloo 2',cursive;font-weight:700;cursor:pointer;font-size:0.9rem;" ${idx===0?'disabled':''}>◀ Sebelumnya</button>
+      <button onclick="showStory(${Math.min(STORIES.length-1,idx+1)})" style="padding:8px 16px;border-radius:20px;border:none;background:#1976d2;color:white;font-family:'Baloo 2',cursive;font-weight:700;cursor:pointer;font-size:0.9rem;" ${idx===STORIES.length-1?'disabled':''}>Selanjutnya ▶</button>
+    </div>
+  `;
+  document.querySelectorAll('.story-dot').forEach((d,i)=>{
+    d.classList.toggle('active',i===idx);
+  });
+}
+
+// =============================================
+// PAGE 5: LUCK SPIN — LEVEL SOAL + LENCANA
+// =============================================
+
+// ---- SOAL PER LEVEL (masing-masing 9 soal, diambil 3 per putaran) ----
+const LEVEL_QUESTIONS = {
+  1: [ // MUDAH — bilangan 1-10
+    { type:'add', text:'🍎 Ada 2 apel + 3 apel. Berapa semuanya?', ans:5, choices:[5,4,6,3], hint:'2 + 3 = ?' },
+    { type:'sub', text:'🐟 Ada 7 ikan. 4 berenang pergi. Berapa yang tersisa?', ans:3, choices:[3,2,4,5], hint:'7 - 4 = ?' },
+    { type:'add', text:'🌸 Ada 4 bunga merah + 5 bunga kuning. Jumlahnya?', ans:9, choices:[9,8,10,7], hint:'4 + 5 = ?' },
+    { type:'sub', text:'🍓 Siti punya 8 stroberi, dimakan 3. Sisanya?', ans:5, choices:[5,4,6,3], hint:'8 - 3 = ?' },
+    { type:'add', text:'⭐ 6 bintang + 4 bintang. Totalnya?', ans:10, choices:[10,9,11,8], hint:'6 + 4 = ?' },
+    { type:'sub', text:'🦋 Ada 9 kupu-kupu, 2 terbang. Berapa tersisa?', ans:7, choices:[7,6,8,5], hint:'9 - 2 = ?' },
+    { type:'add', text:'🐝 3 lebah + 5 lebah di bunga. Berapa semua?', ans:8, choices:[8,7,9,6], hint:'3 + 5 = ?' },
+    { type:'sub', text:'🎈 Ada 10 balon. 6 meletus. Sisa balon?', ans:4, choices:[4,3,5,6], hint:'10 - 6 = ?' },
+    { type:'add', text:'🌈 1 pelangi + 8 awan. Berapa semua benda?', ans:9, choices:[9,8,10,7], hint:'1 + 8 = ?' },
+  ],
+  2: [ // SEDANG — bilangan 11-30
+    { type:'add', text:'🍌 Ada 12 pisang + 8 pisang. Jumlahnya?', ans:20, choices:[20,19,21,18], hint:'12 + 8 = ?' },
+    { type:'sub', text:'📚 Ada 25 buku, 10 dipinjam. Tersisa?', ans:15, choices:[15,14,16,13], hint:'25 - 10 = ?' },
+    { type:'add', text:'🐟 8 ikan merah + 11 ikan emas. Semua ikan?', ans:19, choices:[19,18,20,17], hint:'8 + 11 = ?' },
+    { type:'sub', text:'🎈 18 balon. 6 meletus. Sisa balon?', ans:12, choices:[12,11,13,14], hint:'18 - 6 = ?' },
+    { type:'add', text:'🌺 14 bunga merah + 13 bunga putih. Semua?', ans:27, choices:[27,26,28,25], hint:'14 + 13 = ?' },
+    { type:'sub', text:'⭐ 29 bintang, 7 tertutup awan. Terlihat?', ans:22, choices:[22,21,23,20], hint:'29 - 7 = ?' },
+    { type:'add', text:'🍎 15 apel + 12 jeruk. Berapa buah?', ans:27, choices:[27,26,28,25], hint:'15 + 12 = ?' },
+    { type:'sub', text:'🐣 Ada 30 telur, 13 menetas. Belum menetas?', ans:17, choices:[17,16,18,15], hint:'30 - 13 = ?' },
+    { type:'add', text:'👦 11 anak laki + 14 anak perempuan. Semua?', ans:25, choices:[25,24,26,23], hint:'11 + 14 = ?' },
+  ],
+  3: [ // SULIT — bilangan 31-50
+    { type:'add', text:'📚 22 buku cerita + 16 buku pelajaran. Semua?', ans:38, choices:[38,37,39,36], hint:'22 + 16 = ?' },
+    { type:'sub', text:'🍓 Ada 40 stroberi. Nenek ambil 13. Tersisa?', ans:27, choices:[27,26,28,29], hint:'40 - 13 = ?' },
+    { type:'add', text:'⭐ 28 bintang emas + 19 bintang perak. Total?', ans:47, choices:[47,46,48,49], hint:'28 + 19 = ?' },
+    { type:'sub', text:'🎈 Ada 50 balon. 17 terbang. Tersisa?', ans:33, choices:[33,32,34,35], hint:'50 - 17 = ?' },
+    { type:'add', text:'🌸 18 anak laki + 19 anak perempuan. Semua?', ans:37, choices:[37,36,38,35], hint:'18 + 19 = ?' },
+    { type:'sub', text:'🍎 45 buah di keranjang, 12 diambil. Sisa?', ans:33, choices:[33,32,34,31], hint:'45 - 12 = ?' },
+    { type:'add', text:'🐟 25 ikan di kolam + 16 ikan baru. Total?', ans:41, choices:[41,40,42,39], hint:'25 + 16 = ?' },
+    { type:'sub', text:'📖 Perpustakaan punya 48 buku, 9 dipinjam. Tersisa?', ans:39, choices:[39,38,40,37], hint:'48 - 9 = ?' },
+    { type:'add', text:'⭐ Pak guru punya 32 spidol + 15 kapur. Semua?', ans:47, choices:[47,46,48,45], hint:'32 + 15 = ?' },
+  ]
+};
+
+// ---- RODA: 8 segmen = Level 1×3, Level 2×3, Level 3×2 ----
+const WHEEL_SEGMENTS = [
+  { level:1, label:'Level 1', sublabel:'Mudah ⭐',      color:'#66bb6a', textColor:'#1b5e20' },
+  { level:2, label:'Level 2', sublabel:'Sedang ⭐⭐',   color:'#ffd740', textColor:'#5d4037' },
+  { level:3, label:'Level 3', sublabel:'Sulit ⭐⭐⭐',  color:'#ef5350', textColor:'white'  },
+  { level:1, label:'Level 1', sublabel:'Mudah ⭐',      color:'#a5d6a7', textColor:'#1b5e20' },
+  { level:2, label:'Level 2', sublabel:'Sedang ⭐⭐',   color:'#ffee58', textColor:'#5d4037' },
+  { level:1, label:'Level 1', sublabel:'Mudah ⭐',      color:'#4caf50', textColor:'white'  },
+  { level:2, label:'Level 2', sublabel:'Sedang ⭐⭐',   color:'#ffca28', textColor:'#5d4037' },
+  { level:3, label:'Level 3', sublabel:'Sulit ⭐⭐⭐',  color:'#e53935', textColor:'white'  },
+];
+
+// ---- LENCANA ----
+const ALL_BADGES = [
+  { id:'lv1_first',  icon:'🌱', name:'Benih Pintar',   desc:'Selesaikan tantangan Level 1 pertamamu!', cond: s => s.lv1 >= 1 },
+  { id:'lv1_3x',     icon:'🌿', name:'Tunas Hebat',    desc:'Selesaikan 3 tantangan Level 1!',         cond: s => s.lv1 >= 3 },
+  { id:'lv2_first',  icon:'🌟', name:'Bintang Muda',   desc:'Selesaikan tantangan Level 2 pertamamu!', cond: s => s.lv2 >= 1 },
+  { id:'lv2_3x',     icon:'💫', name:'Bintang Sejati',  desc:'Selesaikan 3 tantangan Level 2!',         cond: s => s.lv2 >= 3 },
+  { id:'lv3_first',  icon:'🔥', name:'Api Juara',       desc:'Selesaikan tantangan Level 3 pertamamu!', cond: s => s.lv3 >= 1 },
+  { id:'lv3_3x',     icon:'🏆', name:'Juara Sejati',   desc:'Selesaikan 3 tantangan Level 3!',         cond: s => s.lv3 >= 3 },
+  { id:'perfect',    icon:'💎', name:'Berlian Murni',   desc:'Jawab semua 3 soal benar dalam satu putaran!', cond: s => s.perfect >= 1 },
+  { id:'allLevel',   icon:'👑', name:'Raja Matematika', desc:'Selesaikan Level 1, 2, dan 3!',           cond: s => s.lv1 >= 1 && s.lv2 >= 1 && s.lv3 >= 1 },
+  { id:'spinx5',     icon:'🎡', name:'Penjelajah Roda', desc:'Putar roda 5 kali!',                      cond: s => s.spins >= 5 },
+];
+
+let spinStats = { lv1:0, lv2:0, lv3:0, perfect:0, spins:0 };
+let earnedBadges = new Set();
+
+let spinAngle = 0, isSpinning = false;
+let currentLevel = 1, currentQuestions = [];
+
+function drawWheel(angle) {
+  const canvas = document.getElementById('spinCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const cx = 135, cy = 135, r = 125;
+  const n = WHEEL_SEGMENTS.length;
+  const arc = (2 * Math.PI) / n;
+  ctx.clearRect(0, 0, 270, 270);
+
+  for (let i = 0; i < n; i++) {
+    const seg = WHEEL_SEGMENTS[i];
+    const start = angle + i * arc;
+    const end = start + arc;
+    ctx.beginPath(); ctx.moveTo(cx, cy);
+    ctx.arc(cx, cy, r, start, end);
+    ctx.closePath();
+    ctx.fillStyle = seg.color; ctx.fill();
+    ctx.strokeStyle = 'white'; ctx.lineWidth = 3; ctx.stroke();
+
+    // Label
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(start + arc / 2);
+    ctx.textAlign = 'right';
+    ctx.fillStyle = seg.textColor;
+    ctx.font = 'bold 12px Nunito, sans-serif';
+    ctx.shadowColor = 'rgba(0,0,0,0.2)'; ctx.shadowBlur = 2;
+    ctx.fillText(seg.label, r - 6, -4);
+    ctx.font = '11px Nunito, sans-serif';
+    ctx.fillText(seg.sublabel, r - 6, 10);
+    ctx.restore();
+  }
+
+  // Center
+  ctx.beginPath(); ctx.arc(cx, cy, 24, 0, 2*Math.PI);
+  ctx.fillStyle = 'white'; ctx.fill();
+  ctx.strokeStyle = '#ffd740'; ctx.lineWidth = 3; ctx.stroke();
+  ctx.font = '18px serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText('🎰', cx, cy);
+}
+
+function doSpin() {
+  if (isSpinning) return;
+  isSpinning = true;
+  spinStats.spins++;
+  document.getElementById('spinBtn').disabled = true;
+  document.getElementById('challengeBanner').classList.remove('show');
+
+  const spins = (5 + Math.random() * 5) * 2 * Math.PI;
+  const duration = 3200 + Math.random() * 1000;
+  const startAngle = spinAngle;
+  const targetAngle = startAngle + spins;
+  const startTime = performance.now();
+
+  function animate(now) {
+    const elapsed = now - startTime;
+    const progress = Math.min(elapsed / duration, 1);
+    const ease = 1 - Math.pow(1 - progress, 4);
+    spinAngle = startAngle + (targetAngle - startAngle) * ease;
+    drawWheel(spinAngle);
+    if (progress < 1) {
+      requestAnimationFrame(animate);
+    } else {
+      spinAngle = targetAngle % (2 * Math.PI);
+      isSpinning = false;
+      document.getElementById('spinBtn').disabled = false;
+      revealChallenge();
+    }
+  }
+  requestAnimationFrame(animate);
+}
+
+function revealChallenge() {
+  const n = WHEEL_SEGMENTS.length;
+  const arc = (2 * Math.PI) / n;
+  const norm = ((-spinAngle) % (2*Math.PI) + 2*Math.PI) % (2*Math.PI);
+  const adj = (norm + Math.PI/2 + 2*Math.PI) % (2*Math.PI);
+  const idx = Math.floor(adj / arc) % n;
+  const seg = WHEEL_SEGMENTS[idx];
+  currentLevel = seg.level;
+
+  // Pick 3 random questions for this level
+  const pool = [...LEVEL_QUESTIONS[currentLevel]];
+  currentQuestions = [];
+  for (let i = 0; i < 3; i++) {
+    const ri = Math.floor(Math.random() * pool.length);
+    currentQuestions.push(pool.splice(ri, 1)[0]);
+  }
+
+  // Fill banner
+  const banner = document.getElementById('challengeBanner');
+  const lvlColors = { 1:'#e8f5e9', 2:'#fffde7', 3:'#fce4ec' };
+  const lvlBorder = { 1:'#66bb6a', 2:'#ffd740', 3:'#ef5350' };
+  banner.style.background = `linear-gradient(135deg, ${lvlColors[currentLevel]}, white)`;
+  banner.style.border = `3px solid ${lvlBorder[currentLevel]}`;
+
+  const badgeClass = { 1:'lv1-badge', 2:'lv2-badge', 3:'lv3-badge' };
+  const lvlLabel = { 1:'⭐ Level 1 — Mudah', 2:'⭐⭐ Level 2 — Sedang', 3:'⭐⭐⭐ Level 3 — Sulit' };
+  const lvlTitle = { 1:'🌱 Tantangan Mudah!', 2:'🌟 Tantangan Sedang!', 3:'🔥 Tantangan Sulit!' };
+  const lvlDesc  = { 1:'3 soal bilangan 1–10', 2:'3 soal bilangan 11–30', 3:'3 soal bilangan 31–50' };
+
+  document.getElementById('challengeLevelBadge').textContent = lvlLabel[currentLevel];
+  document.getElementById('challengeLevelBadge').className = 'challenge-level-badge ' + badgeClass[currentLevel];
+  document.getElementById('challengeTitle').textContent = lvlTitle[currentLevel];
+  document.getElementById('challengeDesc').textContent = lvlDesc[currentLevel];
+
+  const preview = document.getElementById('challengePreview');
+  preview.innerHTML = currentQuestions.map((q,i) =>
+    `<div class="preview-chip">Soal ${i+1}: ${q.type==='add'?'➕':'➖'} ${q.hint}</div>`
+  ).join('');
+
+  banner.classList.add('show');
+  showToast(lvlTitle[currentLevel].split(' ')[0], lvlLabel[currentLevel], 'Siap menjawab 3 soal?');
+}
+
+function startChallenge() {
+  document.getElementById('spinCard').style.display = 'none';
+  initQuiz();
+}
+
+// ---- QUIZ ----
+let qState = { idx:0, correct:0, hearts:3, locked:false };
+
+function initQuiz() {
+  qState = { idx:0, correct:0, hearts:3, locked:false };
+  document.getElementById('qCorrect').textContent = '0';
+  document.getElementById('qHearts').textContent = '❤️❤️❤️';
+  document.getElementById('quizArea').style.display = 'block';
+
+  const lvlLabel = { 1:'⭐ Level 1', 2:'⭐⭐ Level 2', 3:'⭐⭐⭐ Level 3' };
+  const lvlTag   = { 1:'⭐ Level 1 — Mudah', 2:'⭐⭐ Level 2 — Sedang', 3:'⭐⭐⭐ Level 3 — Sulit' };
+  const lvlTagClass = { 1:'level-tag lv1-tag', 2:'level-tag lv2-tag', 3:'level-tag lv3-tag' };
+  document.getElementById('qLevelChip').textContent = lvlLabel[currentLevel];
+  document.getElementById('qLevelTag').textContent = lvlTag[currentLevel];
+  document.getElementById('qLevelTag').className = lvlTagClass[currentLevel];
+  renderQuiz();
+}
+
+function updateDots() {
+  for (let i = 0; i < 3; i++) {
+    const d = document.getElementById('dot' + i);
+    if (!d) continue;
+    d.className = 'q-dot' + (i < qState.idx ? ' done' : i === qState.idx ? ' current' : '');
+  }
+}
+
+function renderQuiz() {
+  updateDots();
+  const q = currentQuestions[qState.idx];
+  const typeMap = { add:'➕ Penjumlahan', sub:'➖ Pengurangan' };
+  const tagClass = { add:'tag-add', sub:'tag-sub' };
+  const tagEl = document.getElementById('qTag');
+  tagEl.textContent = typeMap[q.type];
+  tagEl.className = 'q-type-tag ' + tagClass[q.type];
+
+  document.getElementById('qText').textContent = q.text;
+  document.getElementById('qVisual').textContent = '';
+  document.getElementById('hintBox').classList.remove('show');
+  document.getElementById('nextBtn').classList.remove('show');
+  document.getElementById('tryAgainBtn').classList.remove('show');
+
+  const grid = document.getElementById('ansGrid');
+  grid.innerHTML = '';
+  [...q.choices].sort(() => Math.random() - 0.5).forEach(c => {
+    const btn = document.createElement('button');
+    btn.className = 'ans-btn';
+    btn.textContent = c;
+    btn.onclick = () => checkAns(c, q, btn);
+    grid.appendChild(btn);
+  });
+  qState.locked = false;
+}
+
+function checkAns(chosen, q, btnEl) {
+  if (qState.locked) return;
+  qState.locked = true;
+  document.querySelectorAll('#ansGrid .ans-btn').forEach(b => b.disabled = true);
+
+  if (chosen === q.ans) {
+    btnEl.classList.add('correct-ans');
+    qState.correct++;
+    document.getElementById('qCorrect').textContent = qState.correct;
+    sfx('ok');
+    showToast('🎉', 'Benar!', `Soal ${qState.idx + 1}/3 ✅`);
+    document.getElementById('nextBtn').classList.add('show');
+  } else {
+    btnEl.classList.add('wrong-ans');
+    document.querySelectorAll('#ansGrid .ans-btn').forEach(b => {
+      if (parseInt(b.textContent) === q.ans) b.classList.add('correct-ans');
+    });
+    qState.hearts = Math.max(0, qState.hearts - 1);
+    document.getElementById('qHearts').textContent = '❤️'.repeat(qState.hearts) + '🖤'.repeat(3 - qState.hearts);
+    sfx('no');
+    showToast('😅', 'Hampir!', 'Lihat petunjuk!');
+    document.getElementById('hintBox').classList.add('show');
+    document.getElementById('hintText').textContent = q.hint;
+    document.getElementById('tryAgainBtn').classList.add('show');
+  }
+}
+
+function nextQuestion() {
+  qState.idx++;
+  if (qState.idx >= 3) { finishChallenge(); return; }
+  renderQuiz();
+}
+
+function tryAgain() { renderQuiz(); }
+
+// ---- FINISH + BADGE ----
+function finishChallenge() {
+  document.getElementById('quizArea').style.display = 'none';
+  document.getElementById('spinCard').style.display = 'block';
+
+  // Update stats
+  const key = 'lv' + currentLevel;
+  spinStats[key]++;
+  if (qState.correct === 3) spinStats.perfect++;
+
+  // Find new badges
+  const newBadges = ALL_BADGES.filter(b => !earnedBadges.has(b.id) && b.cond(spinStats));
+  newBadges.forEach(b => earnedBadges.add(b.id));
+
+  // Show award overlay
+  const acc = Math.round(qState.correct / 3 * 100);
+  const awardData = getAward(currentLevel, qState.correct);
+  const overlay = document.getElementById('awardOverlay');
+  document.getElementById('awardIcon').textContent = awardData.icon;
+  document.getElementById('awardName').textContent = awardData.name;
+  document.getElementById('awardDesc').textContent = awardData.desc;
+  document.getElementById('awardScoreRow').textContent = `✅ ${qState.correct}/3 benar  |  ${acc === 100 ? '🌟 Sempurna!' : acc >= 66 ? '👍 Bagus!' : '💪 Semangat!'}`;
+  document.getElementById('awardConfetti').textContent = acc === 100 ? '🎊🏆🎊' : acc >= 66 ? '🎉⭐🎉' : '🌱💪🌱';
+
+  overlay.classList.add('show');
+  updateBadgeGrid(newBadges);
+
+  // Play fanfare
+  if (audioCtx) {
+    const notes = acc===100 ? [523,659,784,1047] : [523,659,784];
+    notes.forEach((f,i) => setTimeout(() => playNote(f, 0.3, 0.15), i*180));
+  }
+}
+
+function getAward(level, correct) {
+  const awards = {
+    1: [
+      { icon:'🌱', name:'Benih Tumbuh',   desc:'Kamu sudah mencoba! Terus berlatih ya!' },
+      { icon:'🌿', name:'Tunas Pintar',   desc:'Hampir sempurna! Kamu hebat!' },
+      { icon:'🌳', name:'Pohon Juara',    desc:'Sempurna! Semua benar di Level 1!' },
+    ],
+    2: [
+      { icon:'⭐', name:'Bintang Baru',   desc:'Kamu berani mencoba Level Sedang!' },
+      { icon:'💫', name:'Bintang Terang', desc:'Kamu semakin pintar!' },
+      { icon:'🌟', name:'Bintang Emas',   desc:'Sempurna! Jawaban Level 2 semua benar!' },
+    ],
+    3: [
+      { icon:'🔥', name:'Api Semangat',   desc:'Kamu berani mencoba Level Sulit!' },
+      { icon:'⚡', name:'Petir Pintar',   desc:'Hampir sempurna di level tersulit!' },
+      { icon:'🏆', name:'Juara Sejati',   desc:'LUAR BIASA! Sempurna di Level 3!' },
+    ],
+  };
+  const idx = correct === 3 ? 2 : correct >= 2 ? 1 : 0;
+  return awards[level][idx];
+}
+
+function closeAward() {
+  document.getElementById('awardOverlay').classList.remove('show');
+  document.getElementById('challengeBanner').classList.remove('show');
+  updateBadgeGrid([]);
+  drawWheel(spinAngle);
+}
+
+// ---- BADGE GRID ----
+function updateBadgeGrid(newBadges) {
+  const grid = document.getElementById('badgeGrid');
+  grid.innerHTML = ALL_BADGES.map(b => {
+    const earned = earnedBadges.has(b.id);
+    const isNew = newBadges.some(nb => nb.id === b.id);
+    return `<div class="badge-item ${earned ? 'earned' : ''}" title="${b.name}: ${b.desc}" style="${isNew ? 'animation: bounceIn 0.6s ease;' : ''}">
+      <span class="b-icon">${b.icon}</span>
+      <div class="b-label">${b.name}</div>
+    </div>`;
+  }).join('');
+
+  const hint = document.getElementById('badgeHint');
+  hint.textContent = earnedBadges.size === 0
+    ? 'Selesaikan tantangan untuk mendapat lencana!'
+    : `${earnedBadges.size}/${ALL_BADGES.length} lencana terkumpul 🏅`;
+}
+
+function restartQuiz() { initQuiz(); }
+
+// =============================================
+// CARA BERSUSUN — PENJUMLAHAN
+// =============================================
+function renderBersusunAdd() {
+  let a = parseInt(document.getElementById('bsAddA').value) || 0;
+  let b = parseInt(document.getElementById('bsAddB').value) || 0;
+  if (a < 1) a = 1; if (a > 49) a = 49;
+  if (b < 1) b = 1; if (b > 49) b = 49;
+  const result = a + b;
+  const aPul = Math.floor(a/10), aSat = a%10;
+  const bPul = Math.floor(b/10), bSat = b%10;
+  const simpan = (aSat + bSat) >= 10 ? 1 : 0;
+  const satHasil = (aSat + bSat) % 10;
+  const pulHasil = aPul + bPul + simpan;
+  const wrap = document.getElementById('bersusunAddWrap');
+  wrap.innerHTML = `
+    <div style="display:flex;gap:8px;justify-content:center;margin-bottom:6px;">
+      <div style="width:24px;"></div>
+      <div style="text-align:center;width:48px;"><div class="digit-box digit-puluhan" style="width:36px;height:28px;font-size:0.75rem;border-radius:6px;margin:0 auto;">Pul</div></div>
+      <div style="text-align:center;width:48px;"><div class="digit-box digit-satuan" style="width:36px;height:28px;font-size:0.75rem;border-radius:6px;margin:0 auto;">Sat</div></div>
+    </div>
+    <div class="bersusun-box">
+      <div class="bersusun-row">
+        <span style="width:24px;display:inline-block;"></span>
+        ${aPul > 0 ? `<div class="digit-box digit-puluhan">${aPul}</div>` : '<div style="width:48px;"></div>'}
+        <div class="digit-box digit-satuan">${aSat}</div>
+      </div>
+      <div class="bersusun-row" style="margin-top:4px;">
+        <span class="bersusun-op">+</span>
+        ${bPul > 0 ? `<div class="digit-box digit-puluhan">${bPul}</div>` : '<div style="width:48px;"></div>'}
+        <div class="digit-box digit-satuan">${bSat}</div>
+      </div>
+      ${simpan ? `<div style="text-align:right;font-size:0.75rem;color:#f57c00;font-weight:800;padding-right:4px;padding-top:2px;">↑ simpan 1</div>` : ''}
+      <hr class="bersusun-line">
+      <div class="bersusun-result-row">
+        <span style="width:24px;display:inline-block;"></span>
+        ${pulHasil > 0 ? `<div class="digit-box digit-puluhan" style="font-size:2rem;">${pulHasil}</div>` : '<div style="width:48px;"></div>'}
+        <div class="digit-box digit-satuan" style="font-size:2rem;">${satHasil}</div>
+      </div>
+      <div style="text-align:center;font-family:'Baloo 2',cursive;font-size:1.1rem;font-weight:800;color:var(--green-dark);margin-top:8px;">
+        ${a} + ${b} = ${result} 🎉
+      </div>
+    </div>
+    <div class="bersusun-explain">
+      <div>📌 <b>Langkah 1 — Satuan:</b> <span class="step-highlight">${aSat} + ${bSat} = ${aSat+bSat}</span>${simpan ? ` → tulis <b>${satHasil}</b>, simpan <b>1</b> ke puluhan` : ` → tulis <b>${satHasil}</b>`}</div>
+      <div>📌 <b>Langkah 2 — Puluhan:</b> <span class="step-highlight">${aPul} + ${bPul}${simpan ? ' + 1 (simpanan)' : ''} = ${pulHasil}</span> → tulis <b>${pulHasil}</b></div>
+      <div>✅ Hasilnya: <b style="font-size:1.1rem;color:var(--green-dark);">${a} + ${b} = ${result}</b></div>
+    </div>
+  `;
+}
+
+// =============================================
+// CARA BERSUSUN — PENGURANGAN
+// =============================================
+function renderBersusunSub() {
+  let a = parseInt(document.getElementById('bsSubA').value) || 0;
+  let b = parseInt(document.getElementById('bsSubB').value) || 0;
+  if (a < 2) a = 2; if (a > 50) a = 50;
+  if (b < 1) b = 1;
+  if (b >= a) b = a - 1;
+  document.getElementById('bsSubB').value = b;
+  const result = a - b;
+  const aPul = Math.floor(a/10), aSat = a%10;
+  const bPul = Math.floor(b/10), bSat = b%10;
+  const pinjam = aSat < bSat ? 1 : 0;
+  const satHasil = aSat < bSat ? (aSat + 10 - bSat) : (aSat - bSat);
+  const pulHasil = aPul - bPul - pinjam;
+  const wrap = document.getElementById('bersusunSubWrap');
+  wrap.innerHTML = `
+    <div style="display:flex;gap:8px;justify-content:center;margin-bottom:6px;">
+      <div style="width:24px;"></div>
+      <div style="text-align:center;width:48px;"><div class="digit-box digit-puluhan" style="width:36px;height:28px;font-size:0.75rem;border-radius:6px;margin:0 auto;">Pul</div></div>
+      <div style="text-align:center;width:48px;"><div class="digit-box digit-satuan" style="width:36px;height:28px;font-size:0.75rem;border-radius:6px;margin:0 auto;">Sat</div></div>
+    </div>
+    <div class="bersusun-box sub-theme">
+      <div class="bersusun-row">
+        <span style="width:24px;display:inline-block;"></span>
+        ${aPul > 0 ? `<div class="digit-box digit-puluhan" style="position:relative;">${pinjam ? `<span style="text-decoration:line-through;opacity:0.45;font-size:1.2rem;">${aPul}</span><span style="position:absolute;top:-6px;right:-2px;font-size:0.7rem;color:#f57c00;font-weight:900;">${aPul-1}</span>` : aPul}</div>` : '<div style="width:48px;"></div>'}
+        <div class="digit-box digit-satuan" style="position:relative;">${pinjam ? `<span style="text-decoration:line-through;opacity:0.45;font-size:1.2rem;">${aSat}</span><span style="position:absolute;top:-6px;right:-2px;font-size:0.7rem;color:#f57c00;font-weight:900;">${aSat+10}</span>` : aSat}</div>
+      </div>
+      <div class="bersusun-row" style="margin-top:4px;">
+        <span class="bersusun-op">−</span>
+        ${bPul > 0 ? `<div class="digit-box digit-puluhan">${bPul}</div>` : '<div style="width:48px;"></div>'}
+        <div class="digit-box digit-satuan">${bSat}</div>
+      </div>
+      <hr class="bersusun-line">
+      <div class="bersusun-result-row">
+        <span style="width:24px;display:inline-block;"></span>
+        ${pulHasil > 0 ? `<div class="digit-box digit-puluhan" style="font-size:2rem;">${pulHasil}</div>` : '<div style="width:48px;"></div>'}
+        <div class="digit-box digit-satuan" style="font-size:2rem;">${satHasil}</div>
+      </div>
+      <div style="text-align:center;font-family:'Baloo 2',cursive;font-size:1.1rem;font-weight:800;color:#c62828;margin-top:8px;">
+        ${a} − ${b} = ${result} ✅
+      </div>
+    </div>
+    <div class="bersusun-explain">
+      ${pinjam
+        ? `<div>📌 <b>Langkah 1 — Satuan:</b> <span class="step-highlight">${aSat} < ${bSat}</span> → pinjam 1 dari puluhan, jadi <span class="step-highlight">${aSat+10} − ${bSat} = ${satHasil}</span></div>
+           <div>📌 <b>Langkah 2 — Puluhan:</b> <span class="step-highlight">${aPul} − 1 (pinjaman) − ${bPul} = ${pulHasil}</span></div>`
+        : `<div>📌 <b>Langkah 1 — Satuan:</b> <span class="step-highlight">${aSat} − ${bSat} = ${satHasil}</span></div>
+           <div>📌 <b>Langkah 2 — Puluhan:</b> <span class="step-highlight">${aPul} − ${bPul} = ${pulHasil}</span></div>`}
+      <div>✅ Hasilnya: <b style="font-size:1.1rem;color:#c62828;">${a} − ${b} = ${result}</b></div>
+    </div>
+  `;
+}
+
+// =============================================
+// MENGHITUNG MAJU (garis bilangan animasi)
+// =============================================
+function renderMaju() {
+  let a = parseInt(document.getElementById('majuA').value);
+  let b = parseInt(document.getElementById('majuB').value);
+  if (isNaN(a)||a<0) a=0; if (a>30) a=30;
+  if (isNaN(b)||b<1) b=1; if (b>20) b=20;
+  if (a+b>40) b=40-a;
+  const result = a + b;
+  const nlEl = document.getElementById('majuNL');
+  nlEl.innerHTML = '';
+  const start = Math.max(0, a - 1);
+  const end = result + 1;
+  for (let i = start; i <= end; i++) {
+    if (i > start) {
+      const line = document.createElement('div');
+      line.className = 'maju-nl-line' + (i > a && i <= result ? ' active-line' : '');
+      nlEl.appendChild(line);
+    }
+    const pt = document.createElement('div');
+    pt.className = 'maju-nl-point';
+    const dot = document.createElement('div');
+    let dotClass = 'maju-nl-dot';
+    if (i === a) dotClass += ' start-dot';
+    else if (i > a && i < result) dotClass += ' step-dot';
+    else if (i === result) dotClass += ' result-dot';
+    dot.className = dotClass;
+    dot.textContent = i;
+    dot.style.animationDelay = (i - start) * 0.04 + 's';
+    pt.appendChild(dot);
+    if (i === a) { const lbl=document.createElement('div');lbl.className='digit-label';lbl.textContent='mulai';lbl.style.color='#1976d2';pt.appendChild(lbl); }
+    else if (i === result) { const lbl=document.createElement('div');lbl.className='digit-label';lbl.textContent='hasil!';lbl.style.color='#2e7d32';pt.appendChild(lbl); }
+    nlEl.appendChild(pt);
+  }
+  // arrow label above the arc
+  const arrowDiv = document.createElement('div');
+  arrowDiv.style.cssText = 'text-align:center;font-family:"Baloo 2",cursive;font-weight:900;font-size:0.95rem;color:#ff9800;margin:4px 0 2px;';
+  arrowDiv.textContent = `⟵ lompat maju ${b} langkah ⟶`;
+  nlEl.parentElement.insertBefore(arrowDiv, nlEl);
+  // Steps chips
+  const stepsEl = document.getElementById('majuSteps');
+  stepsEl.innerHTML = '';
+  for (let s = 1; s <= b; s++) {
+    const chip = document.createElement('div');
+    chip.className = 'step-chip';
+    chip.textContent = `${a+s-1}→${a+s}`;
+    chip.style.animationDelay = (s*0.08)+'s';
+    stepsEl.appendChild(chip);
+  }
+  const resEl = document.getElementById('majuResult');
+  resEl.style.display = 'block';
+  resEl.innerHTML = `🐾 ${a} + ${b} = <span style="font-size:1.8rem;color:var(--orange);">${result}</span> ✅<br><span style="font-size:0.85rem;font-weight:700;">Lompat maju ${b} langkah dari ${a} sampai ${result}!</span>`;
+}
+
+// =============================================
+// MENGHITUNG MUNDUR (garis bilangan animasi)
+// =============================================
+function renderMundur() {
+  let a = parseInt(document.getElementById('mundurA').value);
+  let b = parseInt(document.getElementById('mundurB').value);
+  if (isNaN(a)||a<2) a=2; if (a>20) a=20;
+  if (isNaN(b)||b<1) b=1;
+  if (b>=a) b=a-1;
+  document.getElementById('mundurB').value=b;
+  const result = a - b;
+  const nlEl = document.getElementById('mundurNL');
+  nlEl.innerHTML = '';
+  const start = Math.max(0, result-1);
+  const end = a+1;
+  for (let i = start; i <= end; i++) {
+    if (i > start) {
+      const line = document.createElement('div');
+      line.className = 'maju-nl-line' + (i > result && i <= a ? ' sub-active-line' : '');
+      nlEl.appendChild(line);
+    }
+    const pt = document.createElement('div');
+    pt.className = 'maju-nl-point';
+    const dot = document.createElement('div');
+    let dotClass = 'maju-nl-dot';
+    if (i === a) dotClass += ' sub-start';
+    else if (i < a && i > result) dotClass += ' sub-step';
+    else if (i === result) dotClass += ' sub-result';
+    dot.className = dotClass;
+    dot.textContent = i;
+    dot.style.animationDelay = (end-i)*0.04+'s';
+    pt.appendChild(dot);
+    if (i === a) { const lbl=document.createElement('div');lbl.className='digit-label';lbl.textContent='mulai';lbl.style.color='#e91e63';pt.appendChild(lbl); }
+    else if (i === result) { const lbl=document.createElement('div');lbl.className='digit-label';lbl.textContent='hasil!';lbl.style.color='#c62828';pt.appendChild(lbl); }
+    nlEl.appendChild(pt);
+  }
+  const arrowDiv = document.createElement('div');
+  arrowDiv.style.cssText = 'text-align:center;font-family:"Baloo 2",cursive;font-weight:900;font-size:0.95rem;color:#e91e63;margin:4px 0 2px;';
+  arrowDiv.textContent = `⟵ lompat mundur ${b} langkah ⟶`;
+  nlEl.parentElement.insertBefore(arrowDiv, nlEl);
+  const stepsEl = document.getElementById('mundurSteps');
+  stepsEl.innerHTML = '';
+  for (let s = 1; s <= b; s++) {
+    const chip = document.createElement('div');
+    chip.className = 'step-chip sub-chip';
+    chip.textContent = `${a-s+1}→${a-s}`;
+    chip.style.animationDelay = (s*0.08)+'s';
+    stepsEl.appendChild(chip);
+  }
+  const resEl = document.getElementById('mundurResult');
+  resEl.style.display = 'block';
+  resEl.innerHTML = `🐾 ${a} − ${b} = <span style="font-size:1.8rem;">${result}</span> ✅<br><span style="font-size:0.85rem;font-weight:700;">Lompat mundur ${b} langkah dari ${a} sampai ${result}!</span>`;
+}
+
+// =============================================
+// TOAST
+// =============================================
+function showToast(icon, text, sub) {
+  const t=document.getElementById('toast');
+  document.getElementById('toastIcon').textContent=icon;
+  document.getElementById('toastText').textContent=text;
+  document.getElementById('toastSub').textContent=sub;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),1400);
+}
+
+// =============================================
+// INIT
+// =============================================
+buildNumberRows();
+buildNumberLine();
+buildAddTable();
+buildSubNumberLine();
+buildStories();
+updateAdd();
+updateSub();
+updateNilaiTempat(27);
+renderBersusunAdd();
+renderBersusunSub();
+renderMaju();
+renderMundur();
+// Init spin wheel + badge grid
+setTimeout(() => {
+  drawWheel(0);
+  const c = document.getElementById('spinCanvas');
+  if (c) c.onclick = doSpin;
+  updateBadgeGrid([]);
+}, 100);
+</script>
+</body>
+</html>
